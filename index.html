@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0c12"><meta name="description" content="Pravin Chaudhary — building thoughtful digital products, creative tools, and AI-powered systems.">
+<meta name="theme-color" content="#090b11"><meta name="description" content="Pravin Chaudhary — building thoughtful digital products, creative tools, and AI-powered systems.">
 <title>Pravin Chaudhary — Personal Website</title>
 <style>
 :root{--bg:#090b11;--surface:#11151e;--surface2:#171c27;--text:#f6f7fb;--muted:#a1aabd;--line:#2a3242;--accent:#b6f36c;--accent2:#84bff9;--max:1160px;--shadow:0 24px 70px #0004;scroll-behavior:smooth;color-scheme:dark}
@@ -40,22 +40,56 @@ section.block:nth-of-type(even){background:linear-gradient(180deg,transparent,co
 @keyframes gradient-flow{50%{background-position:100% 0}}
 @media(max-width:720px){.links a.active:after{display:none}.back-to-top{right:14px;bottom:14px}.motion-ready .reveal{transform:translate3d(0,25px,0)}.hero-art{animation-duration:.75s}}
 @media(prefers-reduced-motion:reduce){.hero-grid>div:first-child,.hero-art,.orb,.hero-card,.dot,.scroll-note,.hero .gradient{animation:none!important}.motion-ready .reveal{opacity:1!important;transform:none!important;filter:none!important;will-change:auto}.back-to-top{transition:none!important}*{scroll-behavior:auto!important}}
+
+/* Cinematic storytelling — low-overhead animation, responsive layout and accessible fallbacks */
+:root{--cinematic-ease:cubic-bezier(.16,1,.3,1)}
+body{overflow-x:clip}html{scroll-padding-top:84px}
+.hero{isolation:isolate;min-height:min(900px,calc(100svh - 78px));background:radial-gradient(ellipse at 70% 40%,color-mix(in srgb,var(--accent2) 10%,transparent),transparent 55%),var(--bg)}
+.cinematic-backdrop{position:absolute;inset:-5% -3%;overflow:hidden;pointer-events:none;z-index:-1;transform:translate3d(0,var(--parallax-shift,0px),0)}
+.cinematic-ring{position:absolute;border:1px solid color-mix(in srgb,var(--accent2) 26%,transparent);border-radius:50%;aspect-ratio:1}
+.ring-one{width:min(75vw,950px);top:-38%;right:-20%;animation:ring-drift 20s ease-in-out infinite alternate}
+.ring-two{width:min(54vw,680px);top:10%;right:2%;border-style:dashed;opacity:.65;animation:ring-drift 26s ease-in-out infinite alternate-reverse}
+.cinematic-halo{position:absolute;width:min(60vw,800px);height:min(60vw,800px);top:4%;right:-16%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 15%,transparent),transparent 68%);filter:blur(24px)}
+.hero-grid{position:relative;z-index:1}.hero .lead{max-width:620px}
+h1{font-size:clamp(48px,6.6vw,98px);letter-spacing:-.065em}.typewrap{display:inline-block;min-height:1.14em}
+.type-cursor{color:var(--accent);animation:type-blink 1s steps(1) infinite;margin-left:3px}
+.section-head h2{letter-spacing:-.055em}.section-head h2,.quote{text-wrap:balance}
+section.block{position:relative;overflow:clip;padding:clamp(88px,10vw,150px) 0;scroll-margin-top:76px}
+section.block:nth-of-type(even){background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--surface) 45%,transparent) 50%,transparent 100%)}
+section.block:before{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent2) 5%,transparent),transparent 52%);opacity:.8}
+section.block>.container{position:relative;z-index:1}
+.motion-ready .reveal{opacity:0;transform:translate3d(0,78px,0) scale(.985);filter:blur(7px);transition:opacity 1.05s var(--cinematic-ease),transform 1.05s var(--cinematic-ease),filter 1.05s ease;transition-delay:var(--reveal-delay,0ms)}
+.motion-ready .reveal.visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+.motion-ready .timeline-item{opacity:0;transform:translate3d(0,24px,0);transition:opacity .7s var(--cinematic-ease),transform .7s var(--cinematic-ease);transition-delay:var(--timeline-delay,0ms)}
+.motion-ready .timeline-item.visible{opacity:1;transform:translate3d(0,0,0)}
+.timeline{position:relative}.timeline:after{content:"";position:absolute;left:-33px;top:0;width:2px;height:100%;transform-origin:top;transform:scaleY(var(--timeline-progress,0));background:linear-gradient(var(--accent),var(--accent2));box-shadow:0 0 14px color-mix(in srgb,var(--accent) 24%,transparent);pointer-events:none}
+.timeline-item:before{z-index:1}
+.panel.project{transition:transform .48s var(--cinematic-ease),border-color .3s ease,box-shadow .4s ease;transform-style:preserve-3d}
+.project:hover{transform:translateY(-10px)}.project-visual{transition:filter .5s ease}.project:hover .project-visual{filter:saturate(1.3)}
+.project-details{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+.cursor-glow{position:fixed;top:0;left:0;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 13%,transparent),transparent 65%);transform:translate3d(-999px,-999px,0);pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease;mix-blend-mode:screen}
+body.light .cursor-glow{mix-blend-mode:multiply;opacity:.2}
+@keyframes ring-drift{to{transform:translate3d(-22px,32px,0) rotate(18deg)}}
+@keyframes type-blink{50%{opacity:0}}
+@media(pointer:coarse),(hover:none){.cursor-glow{display:none}.project:hover{transform:none}}
+@media(max-width:720px){.hero{min-height:auto}.ring-one{width:105vw;right:-60%;top:-10%}.ring-two{width:90vw;right:-25%}.motion-ready .reveal{transform:translateY(36px);filter:blur(3px)}section.block{padding:76px 0;scroll-margin-top:66px}.hero .typewrap{min-height:2.25em}}
+@media(prefers-reduced-motion:reduce){.cinematic-ring,.type-cursor{animation:none!important}.type-cursor{display:none}.cinematic-backdrop{transform:none!important}.motion-ready .reveal,.motion-ready .timeline-item{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.cursor-glow{display:none!important}.timeline:after{transform:scaleY(1)!important}}
 </style>
 </head>
 <body>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div><div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="container nav" aria-label="Main navigation"><a href="#home" class="brand">PRAVIN<span>.</span></a><div class="links" id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#interests">Interests</a><a href="#contact">Contact</a></div><div class="tools"><button class="iconbtn" id="themeBtn" aria-label="Switch color theme" title="Switch theme">☼</button><button class="iconbtn mobile-only" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></nav></header>
 <main id="main">
-<section class="hero" id="home"><div class="container hero-grid"><div><div class="eyebrow"><span class="dot"></span>My personal corner of the internet</div><h1>Hi, I'm <span class="gradient">Pravin.</span><br>I build what's next.</h1><p class="lead">I explore software engineering, 3D experiences, and AI-powered automation. This is where I share what I’m building, what I’m learning, and the ideas behind it all.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="btn" href="#about">Get to know me ↓</a></div></div><div class="hero-art" aria-label="Decorative personal identity card"><div class="orb"></div><div class="hero-card"><div class="avatar" aria-hidden="true">PC</div><strong>Pravin Chaudhary</strong><p>Curious mind. Hands-on builder.<br>Always exploring new ideas.</p><small>WHAT I'M EXPLORING</small><div class="hero-stats"><span class="tag">AI Systems</span><span class="tag">3D Web</span><span class="tag">Full-stack</span></div></div></div></div><div class="container scroll-note">Scroll to discover ↓</div></section>
+<section class="hero" id="home"><div class="cinematic-backdrop" aria-hidden="true"><div class="cinematic-ring ring-one"></div><div class="cinematic-ring ring-two"></div><div class="cinematic-halo"></div></div><div class="container hero-grid"><div><div class="eyebrow"><span class="dot"></span>My personal corner of the internet</div><h1>Hi, I'm <span class="gradient">Pravin.</span><br><span class="typewrap"><span id="typeHeadline">I build what's next.</span><span class="type-cursor" aria-hidden="true">|</span></span></h1><p class="lead">I explore software engineering, 3D experiences, and AI-powered automation. This is where I share what I’m building, what I’m learning, and the ideas behind it all.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="btn" href="#about">Get to know me ↓</a></div></div><div class="hero-art" aria-label="Decorative personal identity card"><div class="orb"></div><div class="hero-card"><div class="avatar" aria-hidden="true">PC</div><strong>Pravin Chaudhary</strong><p>Curious mind. Hands-on builder.<br>Always exploring new ideas.</p><small>WHAT I'M EXPLORING</small><div class="hero-stats"><span class="tag">AI Systems</span><span class="tag">3D Web</span><span class="tag">Full-stack</span></div></div></div></div><div class="container scroll-note">Scroll to discover ↓</div></section>
 <section id="about" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">01 / About me</div><h2>More than a name.<br><span class="gradient">A work in progress.</span></h2></div></div><div class="grid2"><div class="panel reveal"><p class="about-copy">I'm <strong>Pravin Chaudhary</strong>, someone who enjoys turning ambitious ideas into real, working software. My interests span <strong>modern web apps, intelligent automation, immersive 3D tools, and thoughtful product experiences.</strong><br><br>I like connecting the big picture with the practical details: the interface people see and the systems that make it work.</p></div><div class="panel reveal"><span class="small-label">What drives me</span><div class="focus-list"><div class="focus-row"><div class="index">01</div><div><b>Building useful things</b><span>From an early concept to a working, testable product.</span></div></div><div class="focus-row"><div class="index">02</div><div><b>Learning by experimenting</b><span>Trying new tools, refining architecture, and improving the details.</span></div></div><div class="focus-row"><div class="index">03</div><div><b>Thinking end to end</b><span>Design, engineering, data, user experience, and reliability.</span></div></div></div></div></div></div></section>
 <section id="projects" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">02 / Selected projects</div><h2>Things I'm <span class="gradient">building.</span></h2></div><p>Real projects and concepts from my ongoing exploration. Descriptions reflect development work and plans, not claims of a finished public launch.</p></div><div class="grid3"><article class="panel project reveal"><div class="project-visual ai"><div class="visual-title">Intelligent<br>Trading Systems</div></div><div class="project-body"><div class="project-meta"><span class="chip">In development</span><span class="chip">Python · React</span></div><h3>AI F&O Paper Trading</h3><p>An NSE-focused research and paper-trading platform combining real market data, automated strategy analysis, risk controls, and a monitoring dashboard. It uses simulated capital—not live-money execution.</p><button class="project-details" data-project="trading">Explore project ↗</button></div></article><article class="panel project reveal"><div class="project-visual home"><div class="visual-title">Spaces,<br>Reimagined.</div></div><div class="project-body"><div class="project-meta"><span class="chip">Product concept / build</span><span class="chip">React · Laravel</span></div><h3>HomeVerse 3D</h3><p>An interactive 3D home-design product idea covering an editor experience, UI/UX, backend APIs, data architecture, and a clickable prototype specification.</p><button class="project-details" data-project="homeverse">Explore project ↗</button></div></article><article class="panel project reveal"><div class="project-visual web"><div class="visual-title">My Digital<br>Home.</div></div><div class="project-body"><div class="project-meta"><span class="chip">This website</span><span class="chip">HTML · CSS · JS</span></div><h3>Personal Website</h3><p>A small public space to bring together my background, projects, skills, ideas, and what I'm learning—designed to grow alongside me.</p><button class="project-details" data-project="website">Explore project ↗</button></div></article></div></div></section>
 <section id="skills" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">03 / Tools & technologies</div><h2>My creative <span class="gradient">toolbox.</span></h2></div><p>Technologies used or explored across my software projects—not a claim of expert proficiency in every tool.</p></div><div class="grid2"><div class="panel reveal"><h3>Frontend & experiences</h3><p style="margin-bottom:22px">Designing interfaces and interactive experiences.</p><div class="skills"><span class="skill">React</span><span class="skill">JavaScript</span><span class="skill">HTML & CSS</span><span class="skill">UI/UX Planning</span><span class="skill">3D Editor Concepts</span><span class="skill">Figma Specifications</span></div></div><div class="panel reveal"><h3>Backend & intelligence</h3><p style="margin-bottom:22px">Connecting data, services, APIs, and automation.</p><div class="skills"><span class="skill">Python</span><span class="skill">Laravel / PHP</span><span class="skill">MongoDB</span><span class="skill">REST APIs</span><span class="skill">WebSockets</span><span class="skill">AI Agent Architecture</span><span class="skill">Market Data Integration</span></div></div></div></div></section>
-<section id="journey" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">04 / My journey</div><h2>Learning. Making. <span class="gradient">Evolving.</span></h2></div><p>A project-focused snapshot, without guessing private life events or dates.</p></div><div class="panel reveal"><div class="timeline"><div class="timeline-item"><div class="date">ONGOING</div><h3>Exploring intelligent market systems</h3><p>Developing an AI-assisted F&O research and paper-trading workflow, emphasizing live data analysis, simulation, accountability, and backend-enforced trading safety.</p></div><div class="timeline-item"><div class="date">PRODUCT EXPLORATION</div><h3>Designing HomeVerse 3D</h3><p>Working through the requirements for a home-design experience: editor behavior, frontend and backend architecture, data models, and interactive prototypes.</p></div><div class="timeline-item"><div class="date">TODAY & BEYOND</div><h3>Building an online home</h3><p>Creating this personal website as a central space for projects, interests, progress, and future work.</p></div></div></div></div></section>
+<section id="journey" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">04 / My journey</div><h2>Learning. Making. <span class="gradient">Evolving.</span></h2></div><p>A project-focused snapshot, without guessing private life events or dates.</p></div><div class="panel reveal"><div class="timeline" id="lifeTimeline"><div class="timeline-item"><div class="date">ONGOING</div><h3>Exploring intelligent market systems</h3><p>Developing an AI-assisted F&O research and paper-trading workflow, emphasizing live data analysis, simulation, accountability, and backend-enforced trading safety.</p></div><div class="timeline-item"><div class="date">PRODUCT EXPLORATION</div><h3>Designing HomeVerse 3D</h3><p>Working through the requirements for a home-design experience: editor behavior, frontend and backend architecture, data models, and interactive prototypes.</p></div><div class="timeline-item"><div class="date">TODAY & BEYOND</div><h3>Building an online home</h3><p>Creating this personal website as a central space for projects, interests, progress, and future work.</p></div></div></div></div></section>
 <section id="approach" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">05 / My approach</div><h2>Ideas are good.<br><span class="gradient">Execution matters.</span></h2></div></div><div class="grid3"><div class="panel reveal"><div class="number">01</div><h3>Start with a problem</h3><p>Understand the real need before reaching for a technology.</p></div><div class="panel reveal"><div class="number">02</div><h3>Build and test</h3><p>Turn the plan into something usable, then refine what doesn't work.</p></div><div class="panel reveal"><div class="number">03</div><h3>Keep improving</h3><p>Make space for feedback, iteration, and better ideas.</p></div></div></div></section>
 <section id="interests" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">06 / Beyond the code</div><h2>Curiosity doesn't <span class="gradient">clock out.</span></h2></div><p>Topics I enjoy exploring in projects. More personal stories and photos can be added here later.</p></div><div class="grid3"><div class="panel reveal"><span class="interest-ico" aria-hidden="true">✦</span><h3>AI & automation</h3><p>Where intelligent systems can make complex workflows more useful.</p></div><div class="panel reveal"><span class="interest-ico" aria-hidden="true">◈</span><h3>Digital experiences</h3><p>Interfaces, creative tools, and how people interact with technology.</p></div><div class="panel reveal"><span class="interest-ico" aria-hidden="true">⌘</span><h3>Product thinking</h3><p>Turning an idea into an experience that is clear, practical, and enjoyable.</p></div></div></div></section>
 <section id="vision" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">07 / Looking forward</div><h2>The next chapter is <span class="gradient">being written.</span></h2></div></div><div class="panel reveal"><p class="quote">“Create thoughtfully. Learn continuously. Build things worth sharing.”</p><p style="margin-top:25px;color:var(--muted)">This page will evolve as new projects, lessons, milestones, and stories become part of the journey.</p></div></div></section>
-<section id="contact" class="block"><div class="container"><div class="contact reveal"><div class="kicker">08 / Contact</div><h2>Let's connect<br><span class="gradient">and create.</span></h2><p>Want to discuss software, design, AI systems, or a project idea? I'm always interested in thoughtful conversations.</p><div class="actions"><a class="btn primary" id="contactBtn" href="https://github.com/pravin99c" target="_blank" rel="noopener noreferrer" aria-label="Visit Pravin on GitHub to connect">Get in touch on GitHub ↗</a><a class="btn" href="https://github.com/pravin99c?tab=repositories" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a><button class="btn" id="copyBtn" type="button">Copy website address ⧉</button></div><p class="notice">Want to connect? Visit my GitHub profile. More public contact options will be added once confirmed.</p></div></div></section>
+<section id="contact" class="block"><div class="container"><div class="contact reveal"><div class="kicker">08 / Contact</div><h2>Let's connect<br><span class="gradient">and create.</span></h2><p>Want to discuss software, design, AI systems, or a project idea? I'm always interested in thoughtful conversations.</p><div class="actions"><a class="btn primary" href="https://github.com/pravin99c" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a><button class="btn" id="copyBtn" type="button">Copy website address ⧉</button></div><p class="notice">Want to connect? Visit my GitHub profile. More public contact options will be added once confirmed.</p></div></div></section>
 </main><a class="back-to-top" href="#home" aria-label="Back to top" title="Back to top">↑</a><footer><div class="container foot"><span>© <span id="year"></span> Pravin Chaudhary. Built with curiosity.</span><div><a href="#home">Back to top ↑</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></div></div></footer>
 <dialog id="projectDialog" aria-labelledby="dialogTitle"><div class="dialogtop"><div><div class="kicker" id="dialogKicker">Project details</div><h3 id="dialogTitle"></h3></div><button class="iconbtn" id="closeDialog" aria-label="Close project dialog">✕</button></div><p id="dialogIntro"></p><ul id="dialogBullets"></ul></dialog>
 <script>
@@ -96,5 +130,59 @@ if(!motionDisabled&&'IntersectionObserver' in window){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}});
 document.addEventListener('click',e=>{if(links.classList.contains('open')&&!e.target.closest('nav')){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}});
+
+// Cinematic typography: swaps complete phrases while keeping the layout readable.
+(function(){
+ const headline=document.getElementById('typeHeadline');
+ if(!headline)return;
+ const phrases=["I build what's next.","Ideas into reality.","Design meets code."];
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ let phrase=0,pos=phrases[0].length,deleting=false;
+ const step=()=>{
+  const full=phrases[phrase];
+  if(!deleting && pos===full.length){deleting=true;setTimeout(step,2400);return}
+  if(deleting && pos===0){deleting=false;phrase=(phrase+1)%phrases.length;setTimeout(step,260);return}
+  pos+=deleting?-1:1;
+  headline.textContent=phrases[phrase].slice(0,pos);
+  setTimeout(step,deleting?42:78);
+ };
+ setTimeout(step,2800);
+})();
+// Timeline reveal and line progression; use IntersectionObserver for entry, scroll updates only for line height.
+const timeline=document.getElementById('lifeTimeline');
+const timelineItems=[...document.querySelectorAll('.timeline-item')];
+if(timeline){
+ timelineItems.forEach((el,i)=>el.style.setProperty('--timeline-delay',Math.min(i*170,600)+'ms'));
+ if(!motionDisabled&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
+  }),{rootMargin:'0px 0px -28px 0px',threshold:0});
+  timelineItems.forEach(el=>observer.observe(el));
+ }else timelineItems.forEach(el=>el.classList.add('visible'));
+}
+let cinematicTick=false;
+const glow=document.getElementById('cursorGlow');
+const backdrop=document.querySelector('.cinematic-backdrop');
+let mouseX=-999,mouseY=-999,glowEnabled=false;
+const canGlow=window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!motionDisabled;
+if(canGlow&&glow){
+ document.addEventListener('pointermove',e=>{
+  mouseX=e.clientX;mouseY=e.clientY;glowEnabled=true;
+  glow.style.opacity='1';glow.style.transform='translate3d('+(mouseX-165)+'px,'+(mouseY-165)+'px,0)';
+ },{passive:true});
+ document.addEventListener('pointerout',e=>{if(!e.relatedTarget){glowEnabled=false;glow.style.opacity='0'}},{passive:true});
+}
+function cinematicScroll(){
+ if(!motionDisabled){
+  if(backdrop){const y=Math.min(window.scrollY,window.innerHeight*1.3);backdrop.style.setProperty('--parallax-shift',(y*.17)+'px')}
+  if(timeline){const rect=timeline.getBoundingClientRect();const distance=Math.max(1,rect.height);const viewPoint=window.innerHeight*.72;const pct=Math.min(1,Math.max(0,(viewPoint-rect.top)/distance));timeline.style.setProperty('--timeline-progress',pct.toFixed(3))}
+ }
+ cinematicTick=false;
+}
+function scheduleCinematic(){if(!cinematicTick){cinematicTick=true;requestAnimationFrame(cinematicScroll)}}
+window.addEventListener('scroll',scheduleCinematic,{passive:true});
+window.addEventListener('resize',scheduleCinematic,{passive:true});
+scheduleCinematic();
 </script>
 </body></html>
