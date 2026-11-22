@@ -155,6 +155,61 @@ body.light section.block:before{
  body.light .links.open a{color:#233e57}
  body.light .links.open a.active{color:#356c14}
 }
+
+/* Card interaction fix: stronger rules than .motion-ready .reveal.visible,
+   so reveal transforms no longer override hover transforms. Works in both themes. */
+@media (hover:hover) and (pointer:fine) {
+ .motion-ready .panel.reveal.visible:hover,
+ .motion-ready .panel.reveal.visible:focus-within,
+ .panel:not(.reveal):hover,
+ .panel:not(.reveal):focus-within{
+   transform:translate3d(0,-8px,0);
+   transition-delay:0ms;
+ }
+ .motion-ready .panel.project.reveal.visible:hover,
+ .motion-ready .panel.project.reveal.visible:focus-within,
+ .panel.project:not(.reveal):hover,
+ .panel.project:not(.reveal):focus-within{
+   transform:translate3d(0,-12px,0) scale(1.012);
+ }
+ .project:hover .project-visual:before,
+ .project:focus-within .project-visual:before{transform:rotate(55deg) scale(1.12)}
+ .project:hover .project-visual:after,
+ .project:focus-within .project-visual:after{transform:scale(1.13)}
+ .project:hover .project-visual,
+ .project:focus-within .project-visual{filter:saturate(1.22) brightness(1.06)}
+ .project:hover .visual-title,
+ .project:focus-within .visual-title{transform:translate3d(0,-6px,0)}
+ .project:hover .project-details,
+ .project:focus-within .project-details{letter-spacing:.025em}
+}
+.panel{transform-origin:center center}
+.project .visual-title{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.project .project-details{transition:letter-spacing .3s ease,color .3s ease}
+.motion-ready .panel.reveal.visible{
+ transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s ease,box-shadow .4s ease,filter .4s ease;
+ transition-delay:0ms;
+}
+body.light .panel.project:hover,body.light .panel.project:focus-within{
+ border-color:#8faed4;box-shadow:0 32px 65px rgba(36,73,126,.18)
+}
+body:not(.light) .panel.project:hover,body:not(.light) .panel.project:focus-within{
+ border-color:color-mix(in srgb,var(--accent) 52%,var(--line));box-shadow:0 32px 78px rgba(0,0,0,.48),0 0 27px color-mix(in srgb,var(--accent2) 9%,transparent)
+}
+@media (hover:none),(pointer:coarse){
+ .panel,.motion-ready .panel.reveal.visible,.project{transform:none}
+ .motion-ready .panel.reveal.visible{transition-delay:0ms}
+}
+@media (prefers-reduced-motion:reduce){
+ .panel,.panel:hover,.panel:focus-within,
+ .motion-ready .panel.reveal.visible,
+ .motion-ready .panel.reveal.visible:hover,
+ .motion-ready .panel.reveal.visible:focus-within{
+  transform:none!important;transition:none!important
+ }
+ .project:hover .project-visual,.project:focus-within .project-visual{filter:none!important}
+ .project:hover .visual-title,.project:focus-within .visual-title{transform:none!important}
+}
 </style>
 </head>
 <body>
