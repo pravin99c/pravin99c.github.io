@@ -1,0 +1,2239 @@
+/* ==========================================================================
+   Pravin Chaudhary Portfolio — Zuppo-Inspired Editorial Design System
+   Light Mode: Zuppo Signature Forest Green (#204C39) + Warm Cream (#FAF4DF)
+   Dark Mode:  Deep Pine-Charcoal (#0B110D) + Elevated Forest (#142119)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces & Ink (Light Mode = Zuppo Editorial Signature) */
+  --bg-canvas: #FAF4DF;
+  --bg-surface: #F5EED6;
+  --bg-surface-elevated: #FFFDF5;
+  --bg-forest: #204C39;
+  --bg-forest-deep: #0B110D;
+  --bg-espresso: #482825;
+  --bg-yellow: #F6D63A;
+  --bg-lime: #B3F426;
+
+  --ink-primary: #03200C;
+  --ink-secondary: #2B4535;
+  --ink-muted: #4C6354;
+  --ink-on-dark: #FAF4DF;
+  --ink-on-dark-muted: rgba(250, 244, 223, 0.78);
+
+  /* Brand Accents */
+  --accent-orange: #E4572C;
+  --accent-orange-hover: #CF461C;
+  --accent-yellow: #F6D63A;
+  --accent-lime: #B3F426;
+  --accent-green: #1CB262;
+
+  /* Borders & Dividers */
+  --border-light: rgba(3, 32, 12, 0.14);
+  --border-strong: #03200C;
+  --border-on-dark: rgba(250, 244, 223, 0.18);
+
+  /* Typography */
+  --font-display: 'Fira Sans Condensed', Impact, sans-serif;
+  --font-body: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --shadow-card: 0 18px 44px rgba(3, 32, 12, 0.08);
+  --shadow-float: 0 24px 60px rgba(3, 32, 12, 0.18);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --container-max: 1240px;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0B110D;
+  --bg-surface: #131E17;
+  --bg-surface-elevated: #19281F;
+  --bg-forest: #17382A;
+  --bg-forest-deep: #070B08;
+  --bg-espresso: #3A1F1C;
+
+  --ink-primary: #FAF4DF;
+  --ink-secondary: #DCE5D5;
+  --ink-muted: #A9BAAC;
+  --ink-on-dark: #FAF4DF;
+  --ink-on-dark-muted: rgba(250, 244, 223, 0.78);
+
+  --border-light: rgba(250, 244, 223, 0.14);
+  --border-strong: rgba(250, 244, 223, 0.72);
+  --border-on-dark: rgba(250, 244, 223, 0.18);
+
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.42);
+  --shadow-float: 0 28px 70px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  overflow-x: clip;
+  transition: background-color 0.35s var(--ease-editorial), color 0.35s var(--ease-editorial);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent-orange);
+  color: #FAF4DF;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-orange);
+  color: #FAF4DF;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Subtle Zuppo Diagonal Micro-Stripe Texture */
+.forest-texture {
+  background-color: var(--bg-forest);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(250, 244, 223, 0.024) 0px,
+    rgba(250, 244, 223, 0.024) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  color: var(--ink-on-dark);
+}
+
+/* ==========================================================================
+   Scroll Progress Bar
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 150;
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-yellow), var(--accent-lime));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Header & Navigation (Zuppo 3-Zone Editorial Bar)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-forest);
+  color: var(--ink-on-dark);
+  border-bottom: 1px solid var(--border-on-dark);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.scrolled .site-header {
+  box-shadow: 0 12px 32px rgba(3, 32, 12, 0.24);
+}
+
+.nav-bar {
+  height: 76px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.nav-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-on-dark);
+  color: var(--ink-on-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-snap), box-shadow 0.22s var(--ease-snap);
+  flex-shrink: 0;
+}
+
+.menu-trigger:hover {
+  background: var(--accent-lime);
+  color: #03200C;
+  border-color: #03200C;
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 #03200C;
+}
+
+.menu-trigger:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-on-dark);
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(250, 244, 223, 0.78);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-links a::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  transform: scale(0);
+  transition: transform 0.25s var(--ease-snap);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #FAF4DF;
+}
+
+.nav-links a.active::before {
+  transform: scale(1);
+}
+
+/* Center Brand Wordmark */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #FAF4DF;
+  justify-self: center;
+}
+
+.brand-mark .brand-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 22px;
+  border-radius: 999px;
+  border: 4px solid var(--accent-orange);
+  background: #FAF4DF;
+  margin: 0 1px;
+  transform: translateY(-1px);
+  transition: transform 0.3s var(--ease-snap);
+}
+
+.brand-mark:hover .brand-pill {
+  transform: translateY(-1px) scale(1.1);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-on-dark);
+  background: rgba(250, 244, 223, 0.06);
+  color: #FAF4DF;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-snap), box-shadow 0.22s var(--ease-snap);
+}
+
+.theme-btn:hover {
+  background: var(--accent-yellow);
+  color: #03200C;
+  border-color: #03200C;
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 #03200C;
+}
+
+.theme-btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.theme-btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.35s var(--ease-snap);
+}
+
+.theme-btn:hover svg {
+  transform: rotate(15deg);
+}
+
+/* ==========================================================================
+   Signature Zuppo Split-Cutout CTA Button
+   ========================================================================== */
+.zuppo-btn {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: #FAF4DF;
+  color: #03200C;
+  transition: transform 0.25s var(--ease-snap), box-shadow 0.25s var(--ease-snap), background-color 0.25s ease;
+}
+
+.zuppo-btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 #03200C;
+  background: #FFFDF5;
+}
+
+.site-header .zuppo-btn:hover,
+.hero-section .zuppo-btn:hover,
+.contact-dome .zuppo-btn:hover {
+  box-shadow: 5px 5px 0 var(--accent-lime);
+}
+
+.zuppo-btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.zuppo-btn-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-snap);
+}
+
+.zuppo-btn:hover .zuppo-btn-label {
+  transform: translateX(2px);
+}
+
+.zuppo-btn-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  background: var(--accent-orange);
+  color: #FAF4DF;
+  transition: background-color 0.25s ease, width 0.25s var(--ease-snap);
+}
+
+.zuppo-btn-arrow::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: inherit;
+  transform: skewX(-16deg);
+}
+
+.zuppo-btn-arrow svg {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s var(--ease-snap);
+}
+
+.zuppo-btn:hover .zuppo-btn-arrow {
+  background: var(--accent-orange-hover);
+  width: 46px;
+}
+
+.zuppo-btn.btn-lg:hover .zuppo-btn-arrow {
+  width: 52px;
+}
+
+.zuppo-btn.btn-forest:hover .zuppo-btn-arrow {
+  background: var(--accent-orange);
+}
+
+.zuppo-btn:hover .zuppo-btn-arrow svg {
+  transform: translateX(3px) scale(1.1);
+}
+
+.zuppo-btn.btn-forest .zuppo-btn-arrow {
+  background: var(--bg-forest);
+}
+
+.zuppo-btn.btn-lg .zuppo-btn-label {
+  padding: 13px 22px;
+  font-size: 15px;
+}
+
+.zuppo-btn.btn-lg .zuppo-btn-arrow {
+  width: 46px;
+}
+
+/* Header variant border */
+.site-header .zuppo-btn {
+  border-color: #FAF4DF;
+}
+
+/* Secondary Ghost Button */
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-on-dark);
+  color: #FAF4DF;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.25s var(--ease-snap), box-shadow 0.25s var(--ease-snap);
+}
+
+.ghost-btn:hover {
+  background: var(--accent-lime);
+  color: #03200C;
+  border-color: #03200C;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #03200C;
+}
+
+.ghost-btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.ghost-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s var(--ease-snap);
+}
+
+.ghost-btn:hover svg {
+  transform: translateY(2px);
+}
+
+/* ==========================================================================
+   Full-Screen / Slide-Out Bento Menu Drawer
+   ========================================================================== */
+.menu-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(7, 11, 8, 0.65);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-editorial);
+}
+
+.menu-drawer.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-drawer-panel {
+  width: min(460px, 100%);
+  height: 100%;
+  background: var(--bg-forest);
+  color: #FAF4DF;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--border-on-dark);
+  transform: translateX(-100%);
+  transition: transform 0.4s var(--ease-editorial);
+  overflow-y: auto;
+}
+
+.menu-drawer.open .menu-drawer-panel {
+  transform: translateX(0);
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.drawer-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-on-dark);
+  color: #FAF4DF;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.drawer-close:hover {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  transform: rotate(90deg);
+}
+
+.drawer-nav {
+  list-style: none;
+  margin: 28px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.drawer-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: #FAF4DF;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.25s var(--ease-snap);
+}
+
+.drawer-nav a:hover {
+  background: rgba(250, 244, 223, 0.08);
+  color: var(--accent-lime);
+  padding-left: 18px;
+}
+
+.drawer-nav span.drawer-idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-orange);
+}
+
+.drawer-footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-on-dark);
+  display: grid;
+  gap: 14px;
+}
+
+.drawer-meta {
+  font-size: 13px;
+  color: var(--ink-on-dark-muted);
+}
+
+.drawer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.drawer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-on-dark);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.drawer-chip:hover {
+  background: #FAF4DF;
+  color: #03200C;
+}
+
+/* ==========================================================================
+   Hero Section (Zuppo Editorial Centerpiece + Floating Cursor Badges)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(44px, 5vw, 68px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-eyebrow .lime-tag {
+  color: var(--accent-lime);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.hero-stage {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(54px, 9.8vw, 134px);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #FAF4DF;
+}
+
+.hero-title .line-accent {
+  color: var(--accent-lime);
+}
+
+.hero-role-cycler {
+  margin: 22px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 244, 223, 0.09);
+  border: 1px solid var(--border-on-dark);
+  font-size: 15px;
+  font-weight: 600;
+  color: #FAF4DF;
+}
+
+.hero-role-cycler .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  box-shadow: 0 0 0 4px rgba(179, 244, 38, 0.22);
+  animation: pulse-ring 2.2s ease-in-out infinite;
+}
+
+.hero-cycle-text {
+  display: inline-block;
+  min-width: 210px;
+  text-align: left;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.hero-cycle-text.is-switching {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+/* Floating Zuppo Cursor-Style Pill Badges */
+.cursor-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  user-select: none;
+  z-index: 4;
+  will-change: transform;
+}
+
+.cursor-badge.badge-orange {
+  background: var(--accent-orange);
+  color: #FAF4DF;
+  top: 12%;
+  left: -1%;
+  transform: rotate(-7deg);
+}
+
+.cursor-badge.badge-yellow {
+  background: var(--accent-yellow);
+  color: #03200C;
+  top: 24%;
+  right: -1%;
+  transform: rotate(6deg);
+}
+
+.cursor-pointer {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+}
+
+.badge-orange .cursor-pointer {
+  top: -15px;
+  right: -12px;
+  color: var(--accent-orange);
+}
+
+.badge-yellow .cursor-pointer {
+  top: -15px;
+  left: -12px;
+  color: var(--accent-yellow);
+  transform: scaleX(-1);
+}
+
+/* Hero Bottom 3-Column Editorial Bar */
+.hero-bottom {
+  margin-top: clamp(44px, 5.5vw, 68px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr 0.9fr;
+  gap: 24px;
+  align-items: end;
+}
+
+.hero-intro-col {
+  text-align: left;
+}
+
+.hero-lead {
+  margin: 0 0 22px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-on-dark-muted);
+  max-width: 440px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Center Acid-Lime Identity Card (Inspired by Zuppo's CEO Badge) */
+.hero-identity-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--accent-lime);
+  color: #03200C;
+  border: 1.5px solid #03200C;
+  box-shadow: 6px 6px 0 #03200C;
+  transition: transform 0.25s var(--ease-snap), box-shadow 0.25s var(--ease-snap);
+}
+
+.hero-identity-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #03200C;
+}
+
+.identity-meta small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.78;
+}
+
+.identity-meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 4px 0 8px;
+}
+
+.identity-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.identity-tags span {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(3, 32, 12, 0.1);
+}
+
+.identity-monogram {
+  width: 62px;
+  height: 62px;
+  border-radius: var(--radius-md);
+  background: var(--bg-forest);
+  color: var(--accent-lime);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Right Original 3D-Inspired Illustration */
+.hero-illustration {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.hero-svg-frame {
+  width: 100%;
+  max-width: 290px;
+  animation: gentle-float 5.5s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   Shared Section Framing & Typography
+   ========================================================================== */
+.section-band {
+  padding: clamp(72px, 8vw, 118px) 0;
+  position: relative;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 6.2vw, 84px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.section-header-center {
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto clamp(40px, 5vw, 60px);
+}
+
+.section-header-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(36px, 4.5vw, 54px);
+}
+
+.section-subtitle {
+  margin: 14px 0 0;
+  font-size: 17px;
+  color: var(--ink-muted);
+  max-width: 560px;
+}
+
+.section-header-center .section-subtitle {
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   About & Philosophy Section
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.about-story-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 3.5vw, 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.about-lead {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.about-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--ink-muted);
+}
+
+.about-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface-elevated);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.drives-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.drive-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  transition: transform 0.25s var(--ease-snap), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.drive-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-orange);
+  box-shadow: var(--shadow-card);
+}
+
+.drive-num {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-forest);
+  color: var(--accent-lime);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.drive-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.drive-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Infinite Marquee Strips (Zuppo Signature)
+   ========================================================================== */
+.marquee-band {
+  padding: 22px 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+}
+
+/* Giant Orange Playful Editorial Marquee */
+.editorial-marquee {
+  padding: 36px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.editorial-marquee .marquee-track {
+  gap: 44px;
+  animation-duration: 26s;
+}
+
+.editorial-word {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 6.5vw, 88px);
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  color: var(--accent-orange);
+  white-space: nowrap;
+}
+
+.editorial-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-strong);
+  background: var(--accent-yellow);
+  color: #03200C;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  white-space: nowrap;
+}
+
+.editorial-sticker.sticker-lime {
+  background: var(--accent-lime);
+  transform: rotate(4deg);
+}
+
+/* ==========================================================================
+   Featured Projects (Zuppo Editorial Cards + Original SVG Previews)
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease-editorial), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.project-card.project-featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-orange);
+  box-shadow: var(--shadow-float);
+}
+
+.project-preview {
+  position: relative;
+  min-height: 270px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.project-preview > svg {
+  width: 100%;
+  height: 100%;
+  max-height: 260px;
+  transition: transform 0.5s var(--ease-editorial);
+}
+
+.project-card:hover .project-preview > svg {
+  transform: scale(1.04);
+}
+
+.project-badge-overlay {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 17, 13, 0.78);
+  color: #FAF4DF;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.project-badge-overlay svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.project-content {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.project-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.project-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-icon-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-orange);
+  color: #FAF4DF;
+  flex-shrink: 0;
+}
+
+.project-icon-dot svg {
+  width: 14px;
+  height: 14px;
+}
+
+.project-content h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.project-cat {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.stack-chip {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.inline-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  transition: color 0.2s ease;
+}
+
+.inline-action-link .arrow-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--accent-orange);
+  color: #FAF4DF;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--ease-snap), background-color 0.2s ease;
+}
+
+.inline-action-link .arrow-box svg {
+  width: 14px;
+  height: 14px;
+}
+
+.inline-action-link:hover {
+  color: var(--accent-orange);
+}
+
+.inline-action-link:hover .arrow-box {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   Skills Section — Zuppo Color-Coded Accordion Cards
+   ========================================================================== */
+.skills-accordion {
+  display: grid;
+  gap: 14px;
+}
+
+.skill-panel {
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-strong);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-snap), box-shadow 0.25s ease;
+}
+
+.skill-panel[data-tone="yellow"] {
+  background: var(--bg-yellow);
+  color: #03200C;
+}
+
+.skill-panel[data-tone="forest"] {
+  background: var(--bg-forest);
+  color: #FAF4DF;
+}
+
+.skill-panel[data-tone="espresso"] {
+  background: var(--bg-espresso);
+  color: #FAF4DF;
+}
+
+.skill-panel[data-tone="cream"] {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.skill-panel[data-tone="lime"] {
+  background: var(--bg-lime);
+  color: #03200C;
+}
+
+.skill-trigger {
+  width: 100%;
+  padding: 22px 28px;
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.skill-trigger:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.skill-panel[data-tone="yellow"] .skill-trigger:hover,
+.skill-panel[data-tone="lime"] .skill-trigger:hover,
+.skill-panel[data-tone="cream"] .skill-trigger:hover {
+  background: rgba(3, 32, 12, 0.05);
+}
+
+.skill-trigger:hover .skill-toggle-icon {
+  transform: scale(1.1);
+}
+
+.skill-index {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.skill-heading-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.skill-heading-wrap svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.skill-heading-wrap h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.skill-toggle-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease-snap), background-color 0.2s ease;
+}
+
+.skill-panel.is-open .skill-toggle-icon {
+  transform: rotate(45deg);
+}
+
+.skill-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease-editorial);
+}
+
+.skill-panel.is-open .skill-body {
+  grid-template-rows: 1fr;
+}
+
+.skill-body-inner {
+  overflow: hidden;
+}
+
+.skill-body-content {
+  padding: 0 28px 26px 100px;
+  display: grid;
+  gap: 16px;
+}
+
+.skill-summary {
+  margin: 0;
+  font-size: 15.5px;
+  opacity: 0.88;
+  max-width: 680px;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid currentColor;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.skill-panel[data-tone="yellow"] .skill-chip,
+.skill-panel[data-tone="lime"] .skill-chip {
+  background: rgba(3, 32, 12, 0.08);
+}
+
+.skill-chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ==========================================================================
+   Journey & Approach — Zuppo Folder-Tab Cards
+   ========================================================================== */
+.journey-folder-stack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 44px;
+}
+
+.folder-card-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.folder-tab {
+  align-self: flex-start;
+  padding: 8px 22px 6px 18px;
+  border-radius: 12px 18px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--border-strong);
+  border-bottom: 0;
+}
+
+.folder-card {
+  flex: 1;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  border: 1.5px solid var(--border-strong);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.25s var(--ease-snap), box-shadow 0.25s ease;
+}
+
+.folder-card-wrap:hover .folder-card {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.folder-tone-forest .folder-tab,
+.folder-tone-forest .folder-card {
+  background: var(--bg-forest);
+  color: #FAF4DF;
+}
+
+.folder-tone-espresso .folder-tab,
+.folder-tone-espresso .folder-card {
+  background: var(--bg-espresso);
+  color: #FAF4DF;
+}
+
+.folder-tone-yellow .folder-tab,
+.folder-tone-yellow .folder-card {
+  background: var(--bg-yellow);
+  color: #03200C;
+}
+
+.folder-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.02;
+}
+
+.folder-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.folder-foot {
+  padding-top: 14px;
+  border-top: 1px solid rgba(250, 244, 223, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.folder-tone-yellow .folder-foot {
+  border-top-color: rgba(3, 32, 12, 0.16);
+}
+
+.folder-foot svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Approach 3-Column Strip */
+.approach-strip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: clamp(26px, 3.5vw, 38px);
+}
+
+.approach-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.approach-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.approach-item {
+  display: grid;
+  gap: 8px;
+}
+
+.approach-step {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-orange);
+}
+
+.approach-item h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.approach-item p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Interests Section — Interactive Zuppo Story Cards
+   ========================================================================== */
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.interest-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.3s var(--ease-snap), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.interest-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-orange);
+  box-shadow: var(--shadow-card);
+}
+
+.interest-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--bg-forest);
+  color: var(--accent-lime);
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease-snap), background-color 0.25s ease;
+}
+
+.interest-card:hover .interest-icon {
+  transform: rotate(-6deg) scale(1.06);
+  background: var(--accent-orange);
+  color: #FAF4DF;
+}
+
+.interest-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.interest-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--accent-orange);
+}
+
+.interest-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.interest-focus {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Pre-Footer Contact CTA — Zuppo Curved Forest Character Silhouette
+   ========================================================================== */
+.contact-cta-band {
+  padding-top: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-dome {
+  border-radius: 50% 50% 0 0 / 110px 110px 0 0;
+  padding: clamp(64px, 8vw, 108px) 24px clamp(56px, 6vw, 84px);
+  text-align: center;
+  position: relative;
+}
+
+.contact-eyes {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.contact-eye {
+  width: 34px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FAF4DF;
+  border: 2px solid #03200C;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.contact-pupil {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #03200C;
+  transition: transform 0.15s ease-out;
+}
+
+.contact-dome .section-eyebrow {
+  color: var(--accent-lime);
+}
+
+.contact-dome .section-title {
+  color: #FAF4DF;
+  max-width: 780px;
+  margin: 0 auto 18px;
+}
+
+.contact-copy {
+  margin: 0 auto 30px;
+  max-width: 560px;
+  font-size: 17px;
+  color: var(--ink-on-dark-muted);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.copy-url-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-on-dark);
+  background: rgba(250, 244, 223, 0.08);
+  color: #FAF4DF;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-snap), box-shadow 0.22s var(--ease-snap);
+}
+
+.copy-url-btn:hover {
+  background: var(--accent-yellow);
+  border-color: #03200C;
+  color: #03200C;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #03200C;
+}
+
+.copy-url-btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.copy-url-btn.is-copied {
+  background: var(--accent-lime);
+  border-color: #03200C;
+  color: #03200C;
+}
+
+.copy-url-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================================================================
+   Footer (Zuppo Forest Green + Oversized Wordmark)
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border-on-dark);
+  padding: 56px 0 0;
+  overflow: hidden;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr;
+  gap: 36px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.footer-brand-quote {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #FAF4DF;
+  max-width: 420px;
+}
+
+.footer-col-title {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+}
+
+.footer-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.footer-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--ink-on-dark-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-nav-list a:hover {
+  color: #FAF4DF;
+  transform: translateX(3px);
+}
+
+.footer-bottom-bar {
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--ink-on-dark-muted);
+}
+
+.back-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-on-dark);
+  color: #FAF4DF;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-snap), box-shadow 0.22s var(--ease-snap);
+}
+
+.back-top-link svg {
+  transition: transform 0.22s var(--ease-snap);
+}
+
+.back-top-link:hover {
+  background: var(--accent-orange);
+  border-color: #03200C;
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 #03200C;
+}
+
+.back-top-link:hover svg {
+  transform: translateY(-2px);
+}
+
+.footer-giant-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(82px, 21vw, 280px);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  user-select: none;
+  padding: 24px 12px 8px;
+  perspective: 900px;
+}
+
+.wordmark-stage {
+  display: inline-flex;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+
+.wordmark-letter {
+  display: inline-block;
+  color: rgba(250, 244, 223, 0.24);
+  text-shadow:
+    0 1px 0 rgba(3, 32, 12, 0.55),
+    0 2px 0 rgba(3, 32, 12, 0.5),
+    0 3px 0 rgba(3, 32, 12, 0.45),
+    0 4px 0 rgba(3, 32, 12, 0.4),
+    0 5px 0 rgba(3, 32, 12, 0.35),
+    0 6px 0 rgba(3, 32, 12, 0.3),
+    0 14px 28px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.35s var(--ease-snap),
+    color 0.25s ease,
+    text-shadow 0.35s var(--ease-snap);
+  cursor: default;
+}
+
+.wordmark-letter:hover {
+  color: #FAF4DF;
+  transform: translateY(-14px) translateZ(36px) rotateX(10deg) scale(1.06);
+  text-shadow:
+    0 2px 0 #0B110D,
+    0 4px 0 #0B110D,
+    0 6px 0 #0B110D,
+    0 8px 0 #0B110D,
+    0 10px 0 #03200C,
+    0 24px 40px rgba(0, 0, 0, 0.55);
+}
+
+.footer-giant-wordmark .accent-char {
+  color: var(--accent-orange);
+  text-shadow:
+    0 1px 0 #8F2C0E,
+    0 2px 0 #8F2C0E,
+    0 3px 0 #702109,
+    0 4px 0 #551705,
+    0 5px 0 #03200C,
+    0 6px 0 #03200C,
+    0 16px 32px rgba(0, 0, 0, 0.5);
+}
+
+.footer-giant-wordmark .accent-char:hover {
+  color: var(--accent-lime);
+  text-shadow:
+    0 2px 0 #5D8708,
+    0 4px 0 #486905,
+    0 6px 0 #334B03,
+    0 8px 0 #03200C,
+    0 10px 0 #03200C,
+    0 26px 44px rgba(0, 0, 0, 0.6);
+}
+
+/* Floating Back-To-Top Button */
+.floating-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  color: #FAF4DF;
+  border: 1.5px solid #03200C;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-snap), background-color 0.2s ease;
+}
+
+body.scrolled .floating-top-btn {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.floating-top-btn svg {
+  transition: transform 0.25s var(--ease-snap);
+}
+
+.floating-top-btn:hover {
+  background: var(--accent-orange-hover);
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.floating-top-btn:hover svg {
+  transform: translateY(-2px);
+}
+
+.floating-top-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================================================
+   Scroll Reveal & Animations
+   ========================================================================== */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+}
+
+.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.motion-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes gentle-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(179, 244, 38, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(179, 244, 38, 0.05);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Laptop, Tablet, Mobile)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .nav-links {
+    gap: 12px;
+  }
+  .nav-links a {
+    font-size: 11.5px;
+  }
+  .hero-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-illustration {
+    display: none;
+  }
+  .hero-badges-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .cursor-badge {
+    position: static;
+    transform: none !important;
+  }
+  .cursor-pointer {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-center,
+  .nav-divider {
+    display: none;
+  }
+  .nav-bar {
+    grid-template-columns: 1fr auto;
+  }
+  .about-grid,
+  .projects-grid,
+  .journey-folder-stack,
+  .approach-grid,
+  .interests-grid,
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+  .project-card.project-featured {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+  .section-header-split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+  .nav-bar {
+    height: 68px;
+  }
+  .brand-mark {
+    font-size: 24px;
+  }
+  .nav-right .zuppo-btn {
+    display: none;
+  }
+  .hero-section {
+    padding: 46px 0 44px;
+  }
+  .hero-title {
+    font-size: clamp(44px, 13.5vw, 68px);
+  }
+  .cursor-badge {
+    font-size: 13px;
+  }
+  .hero-bottom {
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  .skill-trigger {
+    grid-template-columns: 44px 1fr auto;
+    padding: 18px 18px;
+  }
+  .skill-body-content {
+    padding: 0 18px 20px;
+  }
+  .contact-dome {
+    border-radius: 36px 36px 0 0;
+  }
+  .floating-top-btn {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .motion-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

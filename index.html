@@ -1,369 +1,928 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b11"><meta name="description" content="Pravin Chaudhary — building thoughtful digital products, creative tools, and AI-powered systems.">
-<title>Pravin Chaudhary — Personal Website</title>
-<style>
-:root{--bg:#090b11;--surface:#11151e;--surface2:#171c27;--text:#f6f7fb;--muted:#a1aabd;--line:#2a3242;--accent:#b6f36c;--accent2:#84bff9;--max:1160px;--shadow:0 24px 70px #0004;scroll-behavior:smooth;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}body.light{--bg:#f7f9fb;--surface:#fff;--surface2:#eef2f6;--text:#101928;--muted:#536174;--line:#dbe1e9;--accent:#568e12;--accent2:#256bb1;--shadow:0 24px 70px #19263a14;color-scheme:light}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}::selection{background:var(--accent);color:var(--bg)}.container{max-width:var(--max);margin:auto;padding:0 26px}.skip{position:absolute;left:-999px;top:10px;z-index:100;padding:10px;background:var(--accent);color:#0a0c12}.skip:focus{left:10px}
-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:19px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--accent)}.links{display:flex;align-items:center;gap:24px}.links a{font-size:13px;color:var(--muted);font-weight:650}.links a:hover,.links a.active{color:var(--accent)}.tools{display:flex;gap:9px}.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--text);width:40px;height:40px;display:grid;place-items:center}.mobile-only{display:none}
-.hero{min-height:calc(100vh - 78px);display:flex;align-items:center;position:relative;overflow:hidden;padding:94px 0 100px}.hero:before{content:"";position:absolute;width:570px;height:570px;right:-180px;top:25px;background:radial-gradient(circle,#9ce46d27,transparent 68%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:2.5px;font-size:11px;font-weight:800;color:var(--accent)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 15%,transparent)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(54px,7.5vw,106px);line-height:1.03;letter-spacing:-6px;font-weight:850;margin:23px 0 29px}.gradient{background:linear-gradient(110deg,var(--accent),var(--accent2));color:transparent;background-clip:text}.lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:590px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{border:1px solid var(--line);border-radius:13px;padding:14px 22px;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:750;background:var(--surface);color:var(--text);transition:transform .2s,background .2s}.btn:hover{transform:translateY(-3px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1310}.hero-art{aspect-ratio:1;position:relative;display:grid;place-items:center}.orb{position:absolute;width:85%;height:85%;border-radius:37%;background:linear-gradient(145deg,#c8fa7c,#77b5e9 75%,#6356a7);transform:rotate(-16deg);filter:drop-shadow(0 45px 65px #70a8ff25)}.orb:before{content:"";position:absolute;inset:12%;border-radius:35%;border:1px solid #fff7}.hero-card{position:relative;background:#10151cdd;border:1px solid #ffffff40;backdrop-filter:blur(15px);border-radius:25px;padding:26px;width:74%;box-shadow:var(--shadow);transform:rotate(6deg);color:#fff}.avatar{width:76px;height:76px;border-radius:21px;background:linear-gradient(130deg,#344835,#405c82);display:grid;place-items:center;color:#d7ffab;font-size:30px;font-weight:850;margin-bottom:28px}.hero-card strong{font-size:22px;letter-spacing:-.6px}.hero-card p{font-size:13px;color:#c7d0da;margin:8px 0 25px}.hero-card small{font-weight:750;color:#bbf57d}.hero-stats{display:flex;gap:9px;flex-wrap:wrap}.tag{border:1px solid #ffffff38;border-radius:100px;padding:6px 10px;font-size:11px;color:#e3eaf1}.scroll-note{position:absolute;bottom:30px;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}
-section.block{padding:104px 0;border-top:1px solid var(--line);scroll-margin-top:76px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}.kicker{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:850;text-transform:uppercase;margin-bottom:16px}.section-head h2{font-size:clamp(35px,5vw,61px);line-height:1.1;letter-spacing:-2.8px;margin:0;max-width:770px}.section-head>p{color:var(--muted);max-width:390px;margin:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}.panel h3{font-size:22px;letter-spacing:-.7px;margin:0 0 13px}.panel p{color:var(--muted);margin:0}.about-copy{font-size:20px;line-height:1.9;color:var(--muted)}.about-copy strong{color:var(--text)}.small-label{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);font-weight:800}.focus-list{display:grid;gap:17px;margin-top:25px}.focus-row{display:flex;gap:16px;align-items:start}.index{display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;min-width:42px;height:42px;font-size:12px;color:var(--accent);font-weight:800}.focus-row b{display:block}.focus-row span{font-size:13px;color:var(--muted)}.project{padding:0;overflow:hidden}.project-visual{height:225px;padding:25px;position:relative;display:flex;align-items:end;overflow:hidden}.project-visual:before{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff50;border-radius:40px;right:-45px;top:-55px;transform:rotate(32deg)}.project-visual:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff50;border-radius:50%;right:30px;top:30px}.project-visual.ai{background:linear-gradient(130deg,#193a43,#137f77)}.project-visual.home{background:linear-gradient(130deg,#483673,#9c70bb)}.project-visual.web{background:linear-gradient(130deg,#423d1e,#948b32)}.project-visual .visual-title{font-size:33px;font-weight:850;letter-spacing:-1.8px;line-height:1.08;color:#fff;z-index:1;position:relative}.project-body{padding:26px}.project-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.chip{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:5px 11px;color:var(--muted);font-weight:650}.project-body h3{font-size:24px}.project-body p{font-size:14px;min-height:90px}.project-details{margin-top:22px;border:0;background:transparent;color:var(--accent);padding:0;font-weight:800;font-size:13px}.project-details:hover{text-decoration:underline}.skills{display:flex;flex-wrap:wrap;gap:11px}.skill{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px 16px;font-size:13px;font-weight:700}.timeline{border-left:1px solid var(--line);padding-left:32px;display:grid;gap:25px;margin-left:9px}.timeline-item{position:relative}.timeline-item:before{content:"";position:absolute;width:12px;height:12px;background:var(--accent);border:4px solid var(--bg);border-radius:100%;left:-39px;top:7px}.timeline-item .date{font-size:12px;color:var(--accent);font-weight:800;letter-spacing:1px}.timeline-item h3{margin:8px 0;font-size:22px}.timeline-item p{color:var(--muted);margin:0;max-width:720px}.quote{font-size:clamp(27px,4vw,45px);line-height:1.35;letter-spacing:-1.5px;font-weight:750;margin:0}.number{font-size:48px;line-height:1;color:var(--accent);font-weight:850;letter-spacing:-2px;margin-bottom:22px}.interest-ico{font-size:31px;margin-bottom:18px;display:inline-block}.contact{border-radius:30px;background:linear-gradient(125deg,var(--surface),var(--surface2));border:1px solid var(--line);padding:65px}.contact h2{font-size:clamp(38px,6vw,70px);letter-spacing:-3px;line-height:1.05;margin:0 0 20px}.contact p{max-width:680px;color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin-top:26px}footer{padding:30px 0;border-top:1px solid var(--line)}.foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:12px}.foot a:hover{color:var(--accent)}dialog{max-width:650px;width:calc(100% - 40px);background:var(--surface);border:1px solid var(--line);border-radius:24px;color:var(--text);padding:35px;box-shadow:0 30px 100px #0009}dialog::backdrop{background:#05080cbb;backdrop-filter:blur(5px)}dialog h3{font-size:28px}dialog p,dialog li{color:var(--muted)}dialog ul{padding-left:21px}.dialogtop{display:flex;justify-content:space-between;gap:20px}.dialogtop button{align-self:start}.reveal{opacity:0;transform:translateY(17px);transition:opacity .6s,transform .6s}.reveal.visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
-@media(max-width:960px){.links{gap:13px}.links a{font-size:12px}.hero-grid{gap:20px}.grid3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.container{padding:0 20px}.nav{height:66px}.mobile-only{display:grid}.links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{padding:12px 0;font-size:15px}.hero{padding:70px 0 90px;min-height:auto}.hero-grid{grid-template-columns:1fr}.hero-art{width:min(430px,90%);margin:30px auto 0}.hero-card{padding:21px}.scroll-note{display:none}h1{letter-spacing:-3.8px}.grid2,.grid3{grid-template-columns:1fr}.section-head{display:block}.section-head>p{margin-top:20px}.block{padding:70px 0!important}.panel{padding:25px}.project-body p{min-height:0}.contact{padding:37px 25px}.about-copy{font-size:17px}}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#204C39">
+  <meta name="description" content="Pravin Chaudhary — Software Engineer building full-stack web products, AI-powered automation, and 3D interactive experiences.">
+  <title>Pravin Chaudhary — Software Engineer &amp; Creative Builder</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23204C39'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23B3F426' font-family='sans-serif' font-weight='800' font-size='28'%3EPC%3C/text%3E%3C/svg%3E">
 
-/* Enhanced motion, scroll feedback, and interaction polish */
-.scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:120;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px color-mix(in srgb,var(--accent) 50%,transparent);pointer-events:none}
-header{transition:box-shadow .3s ease,background .3s ease}body.scrolled header{box-shadow:0 15px 35px #0003}
-.hero-grid>div:first-child{animation:hero-intro .85s cubic-bezier(.2,.8,.2,1) both}.hero-art{animation:hero-art-in 1s .15s cubic-bezier(.2,.8,.2,1) both}
-.orb{animation:orb-float 8s ease-in-out infinite alternate}.hero-card{animation:card-float 6s ease-in-out infinite alternate}
-.dot{animation:dot-pulse 2.5s ease-in-out infinite}.scroll-note{animation:scroll-bob 2s ease-in-out infinite}
-.hero .gradient{background-size:190% 190%;animation:gradient-flow 7s ease infinite}
-.motion-ready .reveal{opacity:0;transform:translate3d(0,42px,0);filter:blur(5px);transition:opacity .85s cubic-bezier(.2,.75,.2,1),transform .85s cubic-bezier(.2,.75,.2,1),filter .85s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
-.motion-ready .reveal.visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
-.panel,.skill,.project-visual,.btn,.iconbtn{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .3s ease,background .3s ease}
-.panel:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line));box-shadow:0 28px 75px #0005}
-.project:hover{transform:translateY(-8px)}.project:hover .project-visual:before{transform:rotate(55deg) scale(1.12)}.project:hover .project-visual:after{transform:scale(1.13)}
-.project-visual:before,.project-visual:after{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.skill:hover{transform:translateY(-4px);border-color:var(--accent)}.iconbtn:hover{border-color:var(--accent);transform:translateY(-2px)}
-.back-to-top{position:fixed;right:23px;bottom:24px;z-index:55;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--accent);color:#0b1310;font-weight:900;font-size:23px;box-shadow:0 12px 35px #0005;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .3s,transform .3s}
-body.scrolled .back-to-top{opacity:1;transform:translateY(0);pointer-events:auto}
-.links a{transition:color .2s ease}.links a.active{position:relative}.links a.active:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:2px;background:var(--accent)}
-section.block:nth-of-type(even){background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--surface) 32%,transparent),transparent)}
-@keyframes hero-intro{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes hero-art-in{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes orb-float{from{transform:translateY(0) rotate(-16deg)}to{transform:translateY(-17px) rotate(-8deg)}}
-@keyframes card-float{from{transform:translateY(2px) rotate(6deg)}to{transform:translateY(-17px) rotate(3deg)}}
-@keyframes dot-pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 4%,transparent)}}
-@keyframes scroll-bob{50%{transform:translateY(7px)}}
-@keyframes gradient-flow{50%{background-position:100% 0}}
-@media(max-width:720px){.links a.active:after{display:none}.back-to-top{right:14px;bottom:14px}.motion-ready .reveal{transform:translate3d(0,25px,0)}.hero-art{animation-duration:.75s}}
-@media(prefers-reduced-motion:reduce){.hero-grid>div:first-child,.hero-art,.orb,.hero-card,.dot,.scroll-note,.hero .gradient{animation:none!important}.motion-ready .reveal{opacity:1!important;transform:none!important;filter:none!important;will-change:auto}.back-to-top{transition:none!important}*{scroll-behavior:auto!important}}
+  <!-- Google Fonts: Zuppo Editorial Typography (Fira Sans Condensed + Urbanist + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-/* Cinematic storytelling — low-overhead animation, responsive layout and accessible fallbacks */
-:root{--cinematic-ease:cubic-bezier(.16,1,.3,1)}
-body{overflow-x:clip}html{scroll-padding-top:84px}
-.hero{isolation:isolate;min-height:min(900px,calc(100svh - 78px));background:radial-gradient(ellipse at 70% 40%,color-mix(in srgb,var(--accent2) 10%,transparent),transparent 55%),var(--bg)}
-.cinematic-backdrop{position:absolute;inset:-5% -3%;overflow:hidden;pointer-events:none;z-index:-1;transform:translate3d(0,var(--parallax-shift,0px),0)}
-.cinematic-ring{position:absolute;border:1px solid color-mix(in srgb,var(--accent2) 26%,transparent);border-radius:50%;aspect-ratio:1}
-.ring-one{width:min(75vw,950px);top:-38%;right:-20%;animation:ring-drift 20s ease-in-out infinite alternate}
-.ring-two{width:min(54vw,680px);top:10%;right:2%;border-style:dashed;opacity:.65;animation:ring-drift 26s ease-in-out infinite alternate-reverse}
-.cinematic-halo{position:absolute;width:min(60vw,800px);height:min(60vw,800px);top:4%;right:-16%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 15%,transparent),transparent 68%);filter:blur(24px)}
-.hero-grid{position:relative;z-index:1}.hero .lead{max-width:620px}
-h1{font-size:clamp(48px,6.6vw,98px);letter-spacing:-.065em}.typewrap{display:inline-block;min-height:1.14em}
-.type-cursor{color:var(--accent);animation:type-blink 1s steps(1) infinite;margin-left:3px}
-.section-head h2{letter-spacing:-.055em}.section-head h2,.quote{text-wrap:balance}
-section.block{position:relative;overflow:clip;padding:clamp(88px,10vw,150px) 0;scroll-margin-top:76px}
-section.block:nth-of-type(even){background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--surface) 45%,transparent) 50%,transparent 100%)}
-section.block:before{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent2) 5%,transparent),transparent 52%);opacity:.8}
-section.block>.container{position:relative;z-index:1}
-.motion-ready .reveal{opacity:0;transform:translate3d(0,78px,0) scale(.985);filter:blur(7px);transition:opacity 1.05s var(--cinematic-ease),transform 1.05s var(--cinematic-ease),filter 1.05s ease;transition-delay:var(--reveal-delay,0ms)}
-.motion-ready .reveal.visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-.motion-ready .timeline-item{opacity:0;transform:translate3d(0,24px,0);transition:opacity .7s var(--cinematic-ease),transform .7s var(--cinematic-ease);transition-delay:var(--timeline-delay,0ms)}
-.motion-ready .timeline-item.visible{opacity:1;transform:translate3d(0,0,0)}
-.timeline{position:relative}.timeline:after{content:"";position:absolute;left:-33px;top:0;width:2px;height:100%;transform-origin:top;transform:scaleY(var(--timeline-progress,0));background:linear-gradient(var(--accent),var(--accent2));box-shadow:0 0 14px color-mix(in srgb,var(--accent) 24%,transparent);pointer-events:none}
-.timeline-item:before{z-index:1}
-.panel.project{transition:transform .48s var(--cinematic-ease),border-color .3s ease,box-shadow .4s ease;transform-style:preserve-3d}
-.project:hover{transform:translateY(-10px)}.project-visual{transition:filter .5s ease}.project:hover .project-visual{filter:saturate(1.3)}
-.project-details{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
-.cursor-glow{position:fixed;top:0;left:0;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 13%,transparent),transparent 65%);transform:translate3d(-999px,-999px,0);pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease;mix-blend-mode:screen}
-body.light .cursor-glow{mix-blend-mode:multiply;opacity:.2}
-@keyframes ring-drift{to{transform:translate3d(-22px,32px,0) rotate(18deg)}}
-@keyframes type-blink{50%{opacity:0}}
-@media(pointer:coarse),(hover:none){.cursor-glow{display:none}.project:hover{transform:none}}
-@media(max-width:720px){.hero{min-height:auto}.ring-one{width:105vw;right:-60%;top:-10%}.ring-two{width:90vw;right:-25%}.motion-ready .reveal{transform:translateY(36px);filter:blur(3px)}section.block{padding:76px 0;scroll-margin-top:66px}.hero .typewrap{min-height:2.25em}}
-@media(prefers-reduced-motion:reduce){.cinematic-ring,.type-cursor{animation:none!important}.type-cursor{display:none}.cinematic-backdrop{transform:none!important}.motion-ready .reveal,.motion-ready .timeline-item{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.cursor-glow{display:none!important}.timeline:after{transform:scaleY(1)!important}}
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
 
-/* Light theme refinement: scoped to light mode; original dark theme remains unchanged. */
-body.light{
- --bg:#f5f7fc;--surface:#ffffff;--surface2:#edf2f9;--text:#152033;
- --muted:#46556c;--line:#d7dfeb;--accent:#356c14;--accent2:#17558e;
- --shadow:0 18px 50px rgba(34,55,92,.09);
- background:var(--bg);
-}
-body.light header{
- background:rgba(248,250,254,.93);
- border-bottom-color:#d6deeb;
-}
-body.light.scrolled header{box-shadow:0 12px 32px rgba(30,55,95,.10)}
-body.light .brand,body.light h1,body.light h2,body.light h3{color:var(--text)}
-body.light .links a{color:#43536a}
-body.light .links a:hover,body.light .links a.active{color:#285d13}
-body.light .iconbtn{background:#fff;border-color:#cbd6e5;color:#1c324a}
-body.light .iconbtn:hover{background:#e9f1ff}
-body.light .hero{
- background:
- radial-gradient(ellipse at 78% 27%,rgba(58,121,202,.12),transparent 55%),
- radial-gradient(ellipse at 8% 80%,rgba(94,145,51,.065),transparent 58%),
- var(--bg);
-}
-body.light .hero:before{background:radial-gradient(circle,rgba(93,154,65,.15),transparent 68%)}
-body.light .cinematic-ring{border-color:rgba(41,91,159,.22)}
-body.light .cinematic-halo{background:radial-gradient(circle,rgba(89,143,221,.14),transparent 68%)}
-body.light .gradient{
- background-image:linear-gradient(110deg,#356c14,#236d8b);
-}
-body.light .lead,body.light .section-head>p,body.light .about-copy{color:#46556c}
-body.light .eyebrow,body.light .kicker,body.light .small-label{color:#356c14}
-body.light .btn{background:#fff;border-color:#c5d1e2;color:#1a2b42;box-shadow:0 5px 16px rgba(38,62,102,.05)}
-body.light .btn:hover{background:#edf4fc;border-color:#91accd}
-body.light .btn.primary{background:#356c14;border-color:#356c14;color:#fff;box-shadow:0 10px 25px rgba(53,108,20,.16)}
-body.light .btn.primary:hover{background:#29570d}
-body.light .hero-card{
- background:rgba(255,255,255,.93);border-color:rgba(130,154,185,.65);
- color:#17253a;box-shadow:0 30px 70px rgba(39,74,124,.2);
-}
-body.light .hero-card strong{color:#17253a}
-body.light .hero-card p{color:#485b74}
-body.light .hero-card small{color:#356c14}
-body.light .avatar{background:linear-gradient(130deg,#e6f2df,#e2edfd);color:#2d631d}
-body.light .tag{color:#28425c;border-color:#c7d5e7;background:#f5f8fc}
-body.light .orb{filter:drop-shadow(0 30px 60px rgba(72,118,190,.16))}
-body.light .panel{background:#fff;border-color:#d6dfec;box-shadow:var(--shadow)}
-body.light .panel:hover{border-color:#9db9dd;box-shadow:0 28px 64px rgba(38,64,107,.13)}
-body.light .panel p,body.light .timeline-item p,body.light .project-body p{color:#495a70}
-body.light .chip{color:#485a72;background:#f4f7fc;border-color:#cbd6e6}
-body.light .skill{background:#f0f5fb;color:#20344b;border-color:#cbd8e9}
-body.light .skill:hover{background:#e3f0de;border-color:#7ba36c}
-body.light .index{background:#edf3fa;border-color:#ccdaea;color:#356c14}
-body.light .focus-row span{color:#526179}
-body.light .timeline{border-left-color:#c4d1e3}
-body.light .timeline-item:before{border-color:var(--bg)}
-body.light .timeline-item .date,body.light .number{color:#356c14}
-body.light .contact{
- background:linear-gradient(135deg,#fff,#eaf1fb);
- border-color:#cddbea;box-shadow:0 24px 65px rgba(41,72,111,.10)
-}
-body.light .notice,body.light .contact p{color:#485b72}
-body.light footer{border-top-color:#d4deeb}
-body.light .foot{color:#53637b}
-body.light dialog{background:#fff;color:#17253a;border-color:#d0dbea;box-shadow:0 25px 80px rgba(17,42,75,.22)}
-body.light dialog p,body.light dialog li{color:#46566c}
-body.light dialog::backdrop{background:rgba(18,34,55,.5)}
-body.light .cursor-glow{background:radial-gradient(circle,rgba(69,123,199,.12),transparent 66%);mix-blend-mode:multiply}
-body.light .scroll-progress{box-shadow:0 0 8px rgba(36,91,128,.22)}
-body.light .back-to-top{background:#356c14;color:#fff;box-shadow:0 10px 28px rgba(40,80,45,.25)}
-body.light section.block:nth-of-type(even){
- background:linear-gradient(180deg,transparent 0%,rgba(222,232,247,.34) 50%,transparent 100%)
-}
-body.light section.block:before{
- background:radial-gradient(ellipse at 100% 0%,rgba(87,145,210,.065),transparent 55%)
-}
-@media(max-width:720px){
- body.light .links.open{background:#f9fbff;border-bottom-color:#d4deeb;box-shadow:0 18px 38px rgba(41,68,108,.12)}
- body.light .links.open a{color:#233e57}
- body.light .links.open a.active{color:#356c14}
-}
-
-/* Card interaction fix: stronger rules than .motion-ready .reveal.visible,
-   so reveal transforms no longer override hover transforms. Works in both themes. */
-@media (hover:hover) and (pointer:fine) {
- .motion-ready .panel.reveal.visible:hover,
- .motion-ready .panel.reveal.visible:focus-within,
- .panel:not(.reveal):hover,
- .panel:not(.reveal):focus-within{
-   transform:translate3d(0,-8px,0);
-   transition-delay:0ms;
- }
- .motion-ready .panel.project.reveal.visible:hover,
- .motion-ready .panel.project.reveal.visible:focus-within,
- .panel.project:not(.reveal):hover,
- .panel.project:not(.reveal):focus-within{
-   transform:translate3d(0,-12px,0) scale(1.012);
- }
- .project:hover .project-visual:before,
- .project:focus-within .project-visual:before{transform:rotate(55deg) scale(1.12)}
- .project:hover .project-visual:after,
- .project:focus-within .project-visual:after{transform:scale(1.13)}
- .project:hover .project-visual,
- .project:focus-within .project-visual{filter:saturate(1.22) brightness(1.06)}
- .project:hover .visual-title,
- .project:focus-within .visual-title{transform:translate3d(0,-6px,0)}
- .project:hover .project-details,
- .project:focus-within .project-details{letter-spacing:.025em}
-}
-.panel{transform-origin:center center}
-.project .visual-title{transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.project .project-details{transition:letter-spacing .3s ease,color .3s ease}
-.motion-ready .panel.reveal.visible{
- transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s ease,box-shadow .4s ease,filter .4s ease;
- transition-delay:0ms;
-}
-body.light .panel.project:hover,body.light .panel.project:focus-within{
- border-color:#8faed4;box-shadow:0 32px 65px rgba(36,73,126,.18)
-}
-body:not(.light) .panel.project:hover,body:not(.light) .panel.project:focus-within{
- border-color:color-mix(in srgb,var(--accent) 52%,var(--line));box-shadow:0 32px 78px rgba(0,0,0,.48),0 0 27px color-mix(in srgb,var(--accent2) 9%,transparent)
-}
-@media (hover:none),(pointer:coarse){
- .panel,.motion-ready .panel.reveal.visible,.project{transform:none}
- .motion-ready .panel.reveal.visible{transition-delay:0ms}
-}
-@media (prefers-reduced-motion:reduce){
- .panel,.panel:hover,.panel:focus-within,
- .motion-ready .panel.reveal.visible,
- .motion-ready .panel.reveal.visible:hover,
- .motion-ready .panel.reveal.visible:focus-within{
-  transform:none!important;transition:none!important
- }
- .project:hover .project-visual,.project:focus-within .project-visual{filter:none!important}
- .project:hover .visual-title,.project:focus-within .visual-title{transform:none!important}
-}
-
-/* Repo cards: layered movement, spotlight, visual depth and keyboard focus, both themes */
-.repo-grid{align-items:stretch}
-.repo-card{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;position:relative;isolation:isolate;overflow:hidden}
-.repo-card:before{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(340px circle at var(--mx) var(--my),rgba(132,203,252,.15),transparent 72%);transition:opacity .35s}
-.repo-card:hover:before,.repo-card:focus-within:before{opacity:1}
-.repo-card .project-visual{height:230px;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .32s cubic-bezier(.16,1,.3,1),filter .4s ease;isolation:isolate}
-.repo-card .project-visual.taskforge{background:linear-gradient(130deg,#103b4c,#16818d)}
-.repo-card .project-visual.portfolio-visual{background:linear-gradient(130deg,#41366d,#9760a0)}
-.repo-card .project-visual.profile-visual{background:linear-gradient(130deg,#674a2d,#af843d)}
-.repo-card .visual-title{max-width:85%;font-size:clamp(26px,3vw,36px);text-shadow:0 4px 15px #0004}
-.repo-card .visual-title small{display:block;font-size:12px;letter-spacing:.06em;margin-top:12px;text-transform:uppercase;font-weight:650}
-.repo-symbol{position:absolute;top:0;right:12px;font-size:140px;line-height:1;opacity:.18;color:white;transform:rotate(-12deg);transition:transform .55s,opacity .4s}
-.repo-card:hover .repo-symbol,.repo-card:focus-within .repo-symbol{transform:rotate(12deg) scale(1.13);opacity:.32}
-.repo-arrow{position:absolute;right:21px;bottom:21px;z-index:3;width:40px;height:40px;border:1px solid #ffffff8c;border-radius:100%;background:#ffffff26;color:white;display:grid;place-items:center;font-size:24px;transition:transform .45s,background .3s}
-.repo-card:hover .repo-arrow,.repo-card:focus-within .repo-arrow{transform:translate(4px,-4px);background:#ffffff40}
-.repo-card .project-body{min-height:330px;display:flex;flex-direction:column;align-items:flex-start}
-.repo-card .project-body p{min-height:0;flex:1}
-.repo-tech{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 17px}.repo-tech span{border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-size:11px;padding:5px 9px;border-radius:8px}
-.repo-card .project-details{position:relative;z-index:5;min-height:44px;display:inline-flex;align-items:center;margin-top:auto;border-bottom:1px solid transparent}
-.repo-card .project-details:hover,.repo-card .project-details:focus-visible{border-bottom-color:currentColor}
-.repo-note{color:var(--muted);font-size:13px;margin:24px 0 0}.repo-note a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-@media (hover:hover) and (pointer:fine){
-.motion-ready .repo-card.reveal.visible:hover,.motion-ready .repo-card.reveal.visible:focus-within{transform:translate3d(0,-15px,0) scale(1.012)}
-.repo-card:hover .project-visual,.repo-card:focus-within .project-visual{filter:saturate(1.22) brightness(1.07)}
-}
-body.light .repo-card:before{background:radial-gradient(340px circle at var(--mx) var(--my),rgba(43,106,185,.13),transparent 72%)}
-body.light .repo-card:hover,body.light .repo-card:focus-within{box-shadow:0 30px 65px rgba(31,74,119,.17)}
-body:not(.light) .repo-card:hover,body:not(.light) .repo-card:focus-within{box-shadow:0 30px 75px #0007,0 0 28px rgba(132,203,252,.08)}
-@media(max-width:960px){.repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.repo-grid{grid-template-columns:1fr}.repo-card .project-body{min-height:0}.repo-card .project-visual{height:225px}}
-@media(hover:none),(pointer:coarse){.repo-card .project-visual{transform:none!important}.repo-card:before{display:none}}
-@media(prefers-reduced-motion:reduce){.repo-card .project-visual,.repo-card .repo-symbol,.repo-card .repo-arrow{transform:none!important;transition:none!important}.repo-card:before{display:none}}
-</style>
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- Portfolio Interactions -->
+  <script defer src="main.js"></script>
 </head>
-<body>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div><div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-<header><nav class="container nav" aria-label="Main navigation"><a href="#home" class="brand">PRAVIN<span>.</span></a><div class="links" id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#interests">Interests</a><a href="#contact">Contact</a></div><div class="tools"><button class="iconbtn" id="themeBtn" aria-label="Switch color theme" title="Switch theme">☼</button><button class="iconbtn mobile-only" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button></div></nav></header>
-<main id="main">
-<section class="hero" id="home"><div class="cinematic-backdrop" aria-hidden="true"><div class="cinematic-ring ring-one"></div><div class="cinematic-ring ring-two"></div><div class="cinematic-halo"></div></div><div class="container hero-grid"><div><div class="eyebrow"><span class="dot"></span>My personal corner of the internet</div><h1>Hi, I'm <span class="gradient">Pravin.</span><br><span class="typewrap"><span id="typeHeadline">I build what's next.</span><span class="type-cursor" aria-hidden="true">|</span></span></h1><p class="lead">I explore software engineering, 3D experiences, and AI-powered automation. This is where I share what I’m building, what I’m learning, and the ideas behind it all.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="btn" href="#about">Get to know me ↓</a></div></div><div class="hero-art" aria-label="Decorative personal identity card"><div class="orb"></div><div class="hero-card"><div class="avatar" aria-hidden="true">PC</div><strong>Pravin Chaudhary</strong><p>Curious mind. Hands-on builder.<br>Always exploring new ideas.</p><small>WHAT I'M EXPLORING</small><div class="hero-stats"><span class="tag">AI Systems</span><span class="tag">3D Web</span><span class="tag">Full-stack</span></div></div></div></div><div class="container scroll-note">Scroll to discover ↓</div></section>
-<section id="about" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">01 / About me</div><h2>More than a name.<br><span class="gradient">A work in progress.</span></h2></div></div><div class="grid2"><div class="panel reveal"><p class="about-copy">I'm <strong>Pravin Chaudhary</strong>, someone who enjoys turning ambitious ideas into real, working software. My interests span <strong>modern web apps, intelligent automation, immersive 3D tools, and thoughtful product experiences.</strong><br><br>I like connecting the big picture with the practical details: the interface people see and the systems that make it work.</p></div><div class="panel reveal"><span class="small-label">What drives me</span><div class="focus-list"><div class="focus-row"><div class="index">01</div><div><b>Building useful things</b><span>From an early concept to a working, testable product.</span></div></div><div class="focus-row"><div class="index">02</div><div><b>Learning by experimenting</b><span>Trying new tools, refining architecture, and improving the details.</span></div></div><div class="focus-row"><div class="index">03</div><div><b>Thinking end to end</b><span>Design, engineering, data, user experience, and reliability.</span></div></div></div></div></div></div></section>
-<section id="projects" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">02 / Public GitHub projects</div><h2>Real code. <span class="gradient">Open to explore.</span></h2></div><p>These cards feature repositories visitors can actually view on GitHub. Private repositories are not displayed.</p></div><div class="grid3 repo-grid"><article class="panel project repo-card reveal" tabindex="0"><div class="project-visual taskforge"><span class="repo-symbol" aria-hidden="true">◇</span><div class="visual-title">TaskForge<small>Build. Organize. Deliver.</small></div><span class="repo-arrow" aria-hidden="true">↗</span></div><div class="project-body"><div class="project-meta"><span class="chip">Public GitHub repository</span><span class="chip">Active development</span></div><h3>TaskForge — Scalable Task Manager</h3><p>A Laravel 11, React 18 and TypeScript task-management workspace featuring a Kanban board, role-based access, secure invitations, APIs and automated tests. Not certified for production.</p><div class="repo-tech"><span>Laravel</span><span>React</span><span>TypeScript</span></div><a class="project-details" href="https://github.com/pravin99c/scalable-task-manager" target="_blank" rel="noopener noreferrer" aria-label="Open TaskForge — Scalable Task Manager repository on GitHub">View repository ↗</a></div></article><article class="panel project repo-card reveal" tabindex="0"><div class="project-visual portfolio-visual"><span class="repo-symbol" aria-hidden="true">✦</span><div class="visual-title">Digital Storytelling<small>An evolving portfolio.</small></div><span class="repo-arrow" aria-hidden="true">↗</span></div><div class="project-body"><div class="project-meta"><span class="chip">Public GitHub repository</span><span class="chip">This website</span></div><h3>Personal Portfolio Website</h3><p>The public source code for this responsive portfolio, featuring cinematic scrolling, interactive project cards and dark and light themes.</p><div class="repo-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-details" href="https://github.com/pravin99c/pravin99c.github.io" target="_blank" rel="noopener noreferrer" aria-label="Open Personal Portfolio Website repository on GitHub">View repository ↗</a></div></article><article class="panel project repo-card reveal" tabindex="0"><div class="project-visual profile-visual"><span class="repo-symbol" aria-hidden="true">⌘</span><div class="visual-title">Developer Identity<small>Work and experience.</small></div><span class="repo-arrow" aria-hidden="true">↗</span></div><div class="project-body"><div class="project-meta"><span class="chip">Public GitHub repository</span><span class="chip">Profile README</span></div><h3>GitHub Profile README</h3><p>My public developer profile README, bringing together backend engineering interests, selected experience, technology skills and featured work.</p><div class="repo-tech"><span>Markdown</span><span>GitHub</span><span>Documentation</span></div><a class="project-details" href="https://github.com/pravin99c/pravin99c" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub Profile README repository on GitHub">View repository ↗</a></div></article></div><p class="repo-note reveal">See more public activity on <a href="https://github.com/pravin99c?tab=repositories" target="_blank" rel="noopener noreferrer">my GitHub repositories ↗</a></p></div></section>
-<section id="skills" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">03 / Tools & technologies</div><h2>My creative <span class="gradient">toolbox.</span></h2></div><p>Technologies used or explored across my software projects—not a claim of expert proficiency in every tool.</p></div><div class="grid2"><div class="panel reveal"><h3>Frontend & experiences</h3><p style="margin-bottom:22px">Designing interfaces and interactive experiences.</p><div class="skills"><span class="skill">React</span><span class="skill">JavaScript</span><span class="skill">HTML & CSS</span><span class="skill">UI/UX Planning</span><span class="skill">3D Editor Concepts</span><span class="skill">Figma Specifications</span></div></div><div class="panel reveal"><h3>Backend & intelligence</h3><p style="margin-bottom:22px">Connecting data, services, APIs, and automation.</p><div class="skills"><span class="skill">Python</span><span class="skill">Laravel / PHP</span><span class="skill">MongoDB</span><span class="skill">REST APIs</span><span class="skill">WebSockets</span><span class="skill">AI Agent Architecture</span><span class="skill">Market Data Integration</span></div></div></div></div></section>
-<section id="journey" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">04 / My journey</div><h2>Learning. Making. <span class="gradient">Evolving.</span></h2></div><p>A project-focused snapshot, without guessing private life events or dates.</p></div><div class="panel reveal"><div class="timeline" id="lifeTimeline"><div class="timeline-item"><div class="date">ONGOING</div><h3>Exploring intelligent market systems</h3><p>Developing an AI-assisted F&O research and paper-trading workflow, emphasizing live data analysis, simulation, accountability, and backend-enforced trading safety.</p></div><div class="timeline-item"><div class="date">PRODUCT EXPLORATION</div><h3>Designing HomeVerse 3D</h3><p>Working through the requirements for a home-design experience: editor behavior, frontend and backend architecture, data models, and interactive prototypes.</p></div><div class="timeline-item"><div class="date">TODAY & BEYOND</div><h3>Building an online home</h3><p>Creating this personal website as a central space for projects, interests, progress, and future work.</p></div></div></div></div></section>
-<section id="approach" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">05 / My approach</div><h2>Ideas are good.<br><span class="gradient">Execution matters.</span></h2></div></div><div class="grid3"><div class="panel reveal"><div class="number">01</div><h3>Start with a problem</h3><p>Understand the real need before reaching for a technology.</p></div><div class="panel reveal"><div class="number">02</div><h3>Build and test</h3><p>Turn the plan into something usable, then refine what doesn't work.</p></div><div class="panel reveal"><div class="number">03</div><h3>Keep improving</h3><p>Make space for feedback, iteration, and better ideas.</p></div></div></div></section>
-<section id="interests" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">06 / Beyond the code</div><h2>Curiosity doesn't <span class="gradient">clock out.</span></h2></div><p>Topics I enjoy exploring in projects. More personal stories and photos can be added here later.</p></div><div class="grid3"><div class="panel reveal"><span class="interest-ico" aria-hidden="true">✦</span><h3>AI & automation</h3><p>Where intelligent systems can make complex workflows more useful.</p></div><div class="panel reveal"><span class="interest-ico" aria-hidden="true">◈</span><h3>Digital experiences</h3><p>Interfaces, creative tools, and how people interact with technology.</p></div><div class="panel reveal"><span class="interest-ico" aria-hidden="true">⌘</span><h3>Product thinking</h3><p>Turning an idea into an experience that is clear, practical, and enjoyable.</p></div></div></div></section>
-<section id="vision" class="block"><div class="container"><div class="section-head reveal"><div><div class="kicker">07 / Looking forward</div><h2>The next chapter is <span class="gradient">being written.</span></h2></div></div><div class="panel reveal"><p class="quote">“Create thoughtfully. Learn continuously. Build things worth sharing.”</p><p style="margin-top:25px;color:var(--muted)">This page will evolve as new projects, lessons, milestones, and stories become part of the journey.</p></div></div></section>
-<section id="contact" class="block"><div class="container"><div class="contact reveal"><div class="kicker">08 / Contact</div><h2>Let's connect<br><span class="gradient">and create.</span></h2><p>Want to discuss software, design, AI systems, or a project idea? I'm always interested in thoughtful conversations.</p><div class="actions"><button class="btn" id="copyBtn" type="button">Copy website address ⧉</button></div><p class="notice">Want to connect? Visit my GitHub profile. More public contact options will be added once confirmed.</p></div></div></section>
-</main><a class="back-to-top" href="#home" aria-label="Back to top" title="Back to top">↑</a><footer><div class="container foot"><span>© <span id="year"></span> Pravin Chaudhary. Built with curiosity.</span><div><a href="#home">Back to top ↑</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></div></div></footer>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<script>
-const links=document.getElementById('navLinks'),menuBtn=document.getElementById('menuBtn');menuBtn.addEventListener('click',()=>{const open=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
-const themeBtn=document.getElementById('themeBtn');function setTheme(isLight){document.body.classList.toggle('light',isLight);themeBtn.textContent=isLight?'☾':'☼';themeBtn.setAttribute('aria-label',isLight?'Switch to dark theme':'Switch to light theme')}try{setTheme(localStorage.getItem('pravin-theme')==='light')}catch(e){}themeBtn.addEventListener('click',()=>{const v=!document.body.classList.contains('light');setTheme(v);try{localStorage.setItem('pravin-theme',v?'light':'dark')}catch(e){}});
-document.getElementById('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.location.href);const b=document.getElementById('copyBtn');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy website address ⧉',1800)}catch(e){window.prompt('Copy this address:',window.location.href)}});
-document.getElementById('year').textContent=new Date().getFullYear();
-const motionDisabled=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealElements=[...document.querySelectorAll('.reveal')];
-const progress=document.getElementById('scrollProgress');
-let ticking=false;
-function updateScrollUI(){
- const max=document.documentElement.scrollHeight-window.innerHeight;
- progress.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0)+')';
- document.body.classList.toggle('scrolled',window.scrollY>30);
- ticking=false;
-}
-window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScrollUI);ticking=true}},{passive:true});
-window.addEventListener('resize',updateScrollUI,{passive:true});updateScrollUI();
-if(!motionDisabled&&'IntersectionObserver' in window){
- document.documentElement.classList.add('motion-ready');
- const revealObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}});
- },{threshold:0,rootMargin:'0px 0px -35px 0px'});
- revealElements.forEach((el,i)=>{el.style.setProperty('--reveal-delay',((i%3)*95)+'ms');revealObserver.observe(el)});
- const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting)document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
- }),{rootMargin:'-18% 0px -68% 0px'});
- document.querySelectorAll('section[id]').forEach(el=>navObserver.observe(el));
-}else{
- revealElements.forEach(el=>el.classList.add('visible'));
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}});
-document.addEventListener('click',e=>{if(links.classList.contains('open')&&!e.target.closest('nav')){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}});
+  <!-- =====================================================================
+       NAVIGATION BAR (3-Zone Zuppo Editorial Header)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="nav-left">
+        <button
+          type="button"
+          class="menu-trigger"
+          id="menuOpenBtn"
+          aria-label="Open navigation menu"
+          aria-controls="menuDrawer"
+          aria-expanded="false"
+        >
+          <i data-lucide="layout-grid" aria-hidden="true"></i>
+          <span>Menu</span>
+        </button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#home" class="brand-mark" aria-label="Pravin Chaudhary Home">
+          <span>PRAV</span><span class="brand-pill" aria-hidden="true"></span><span>N</span>
+        </a>
+      </div>
 
-// Cinematic typography: swaps complete phrases while keeping the layout readable.
-(function(){
- const headline=document.getElementById('typeHeadline');
- if(!headline)return;
- const phrases=["I build what's next.","Ideas into reality.","Design meets code."];
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduce)return;
- let phrase=0,pos=phrases[0].length,deleting=false;
- const step=()=>{
-  const full=phrases[phrase];
-  if(!deleting && pos===full.length){deleting=true;setTimeout(step,2400);return}
-  if(deleting && pos===0){deleting=false;phrase=(phrase+1)%phrases.length;setTimeout(step,260);return}
-  pos+=deleting?-1:1;
-  headline.textContent=phrases[phrase].slice(0,pos);
-  setTimeout(step,deleting?42:78);
- };
- setTimeout(step,2800);
-})();
-// Timeline reveal and line progression; use IntersectionObserver for entry, scroll updates only for line height.
-const timeline=document.getElementById('lifeTimeline');
-const timelineItems=[...document.querySelectorAll('.timeline-item')];
-if(timeline){
- timelineItems.forEach((el,i)=>el.style.setProperty('--timeline-delay',Math.min(i*170,600)+'ms'));
- if(!motionDisabled&&'IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-   if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
-  }),{rootMargin:'0px 0px -28px 0px',threshold:0});
-  timelineItems.forEach(el=>observer.observe(el));
- }else timelineItems.forEach(el=>el.classList.add('visible'));
-}
-let cinematicTick=false;
-const glow=document.getElementById('cursorGlow');
-const backdrop=document.querySelector('.cinematic-backdrop');
-let mouseX=-999,mouseY=-999,glowEnabled=false;
-const canGlow=window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!motionDisabled;
-if(canGlow&&glow){
- document.addEventListener('pointermove',e=>{
-  mouseX=e.clientX;mouseY=e.clientY;glowEnabled=true;
-  glow.style.opacity='1';glow.style.transform='translate3d('+(mouseX-165)+'px,'+(mouseY-165)+'px,0)';
- },{passive:true});
- document.addEventListener('pointerout',e=>{if(!e.relatedTarget){glowEnabled=false;glow.style.opacity='0'}},{passive:true});
-}
-function cinematicScroll(){
- if(!motionDisabled){
-  if(backdrop){const y=Math.min(window.scrollY,window.innerHeight*1.3);backdrop.style.setProperty('--parallax-shift',(y*.17)+'px')}
-  if(timeline){const rect=timeline.getBoundingClientRect();const distance=Math.max(1,rect.height);const viewPoint=window.innerHeight*.72;const pct=Math.min(1,Math.max(0,(viewPoint-rect.top)/distance));timeline.style.setProperty('--timeline-progress',pct.toFixed(3))}
- }
- cinematicTick=false;
-}
-function scheduleCinematic(){if(!cinematicTick){cinematicTick=true;requestAnimationFrame(cinematicScroll)}}
-window.addEventListener('scroll',scheduleCinematic,{passive:true});
-window.addEventListener('resize',scheduleCinematic,{passive:true});
-scheduleCinematic();
+      <nav class="nav-center" aria-label="Main navigation">
+        <ul class="nav-links" id="desktopNavLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-/* Pointer animation: one frame per event batch; reset on exit. */
-(function(){
- const enabled=window.matchMedia('(hover:hover) and (pointer:fine)');
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
- document.querySelectorAll('.repo-card').forEach(card=>{
-  let raf=0,x=.5,y=.5;
-  function reset(){if(raf)cancelAnimationFrame(raf);raf=0;card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')}
-  card.addEventListener('pointermove',e=>{
-   if(!enabled.matches||reduce.matches)return;
-   const rect=card.getBoundingClientRect();x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));
-   if(!raf)raf=requestAnimationFrame(()=>{card.style.setProperty('--mx',(x*100).toFixed(1)+'%');card.style.setProperty('--my',(y*100).toFixed(1)+'%');card.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg');card.style.setProperty('--ry',((x-.5)*7).toFixed(2)+'deg');raf=0});
-  },{passive:true});
-  card.addEventListener('pointerleave',reset);
-  card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget))reset()});
-  card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();card.querySelector('a.project-details')?.click()}});
- });
-})();
-</script>
-</body></html>
+      <div class="nav-right">
+        <button
+          type="button"
+          class="theme-btn"
+          id="themeToggleBtn"
+          aria-label="Switch to dark theme"
+          title="Toggle color theme"
+        >
+          <i data-lucide="moon" id="themeIcon" aria-hidden="true"></i>
+        </button>
+        <a href="#contact" class="zuppo-btn">
+          <span class="zuppo-btn-label">Let&rsquo;s Connect</span>
+          <span class="zuppo-btn-arrow" aria-hidden="true">
+            <i data-lucide="arrow-right"></i>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Out Bento / Mobile Navigation Drawer -->
+  <div class="menu-drawer" id="menuDrawer" aria-hidden="true">
+    <div class="menu-drawer-panel forest-texture" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div>
+        <div class="drawer-top">
+          <span class="brand-mark" aria-hidden="true">PRAV<span class="brand-pill"></span>N</span>
+          <button type="button" class="drawer-close" id="menuCloseBtn" aria-label="Close navigation menu">
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <ul class="drawer-nav">
+          <li><a href="#home" data-drawer-link><span>Home</span><span class="drawer-idx">00</span></a></li>
+          <li><a href="#about" data-drawer-link><span>About</span><span class="drawer-idx">01</span></a></li>
+          <li><a href="#projects" data-drawer-link><span>Projects</span><span class="drawer-idx">02</span></a></li>
+          <li><a href="#skills" data-drawer-link><span>Skills</span><span class="drawer-idx">03</span></a></li>
+          <li><a href="#journey" data-drawer-link><span>Journey</span><span class="drawer-idx">04</span></a></li>
+          <li><a href="#interests" data-drawer-link><span>Interests</span><span class="drawer-idx">05</span></a></li>
+          <li><a href="#contact" data-drawer-link><span>Contact</span><span class="drawer-idx">06</span></a></li>
+        </ul>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-meta">
+          Pravin Chaudhary &mdash; Software Engineering, AI Automation &amp; 3D Web
+        </div>
+        <div class="drawer-links">
+          <a href="https://github.com/pravin99c" target="_blank" rel="noopener noreferrer" class="drawer-chip">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>GitHub Profile</span>
+          </a>
+          <button type="button" class="drawer-chip" id="drawerThemeBtn">
+            <i data-lucide="sun-moon" aria-hidden="true"></i>
+            <span>Toggle Theme</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         HERO SECTION (Forest Green Canvas + Kinetic Headline + Floating Badges)
+         ===================================================================== -->
+    <section class="hero-section forest-texture" id="home">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="lime-tag">(#1)</span>
+          <span>Software Engineer &amp; Creative Builder</span>
+        </div>
+
+        <div class="hero-stage">
+          <!-- Floating Cursor-Style Badges (Inspired by Zuppo) -->
+          <div class="hero-badges-cluster" aria-hidden="true">
+            <div class="cursor-badge badge-orange" data-parallax="18">
+              <svg class="cursor-pointer" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 3l16 8.5-7 2-3.5 7z" />
+              </svg>
+              <span>AI &amp; Automation</span>
+            </div>
+
+            <div class="cursor-badge badge-yellow" data-parallax="-18">
+              <svg class="cursor-pointer" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 3l16 8.5-7 2-3.5 7z" />
+              </svg>
+              <span>3D &amp; Full-Stack</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            Pravin Chaudhary<br>
+            <span class="line-accent">Building What&rsquo;s Next</span>
+          </h1>
+
+          <div class="hero-role-cycler" aria-live="polite">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Exploring:</span>
+            <strong class="hero-cycle-text" id="heroCycleText">Full-Stack Web Systems</strong>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-intro-col">
+            <p class="hero-lead">
+              I explore software engineering, 3D experiences, and AI-powered automation. This is where I share what I&rsquo;m building, what I&rsquo;m learning, and the ideas behind it all.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="zuppo-btn btn-lg">
+                <span class="zuppo-btn-label">Explore My Work</span>
+                <span class="zuppo-btn-arrow" aria-hidden="true">
+                  <i data-lucide="arrow-right"></i>
+                </span>
+              </a>
+              <a href="#about" class="ghost-btn">
+                <span>Get to know me</span>
+                <i data-lucide="arrow-down" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Center Acid-Lime Identity Card -->
+          <div class="hero-identity-card">
+            <div class="identity-meta">
+              <small>Developer Identity</small>
+              <strong>Pravin Chaudhary</strong>
+              <div class="identity-tags">
+                <span>AI Systems</span>
+                <span>3D Web</span>
+                <span>Full-Stack</span>
+              </div>
+            </div>
+            <div class="identity-monogram" aria-hidden="true">PC</div>
+          </div>
+
+          <!-- Right Original 3D-Inspired Isometric Illustration -->
+          <div class="hero-illustration" data-parallax="12" aria-hidden="true">
+            <svg class="hero-svg-frame" viewBox="0 0 320 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Isometric 3D Cube + Orbital Ring -->
+              <ellipse cx="160" cy="186" rx="112" ry="22" fill="#0B110D" fill-opacity="0.35" />
+              <path d="M52 132C52 96 100 68 160 68C220 68 268 96 268 132" stroke="#B3F426" stroke-width="2" stroke-dasharray="6 6" />
+              <!-- 3D Cube Faces -->
+              <polygon points="160,36 226,74 160,112 94,74" fill="#F6D63A" stroke="#03200C" stroke-width="3" stroke-linejoin="round" />
+              <polygon points="94,74 160,112 160,184 94,146" fill="#E4572C" stroke="#03200C" stroke-width="3" stroke-linejoin="round" />
+              <polygon points="226,74 160,112 160,184 226,146" fill="#B3F426" stroke="#03200C" stroke-width="3" stroke-linejoin="round" />
+              <!-- Floating Code/AI Nodes -->
+              <circle cx="64" cy="84" r="16" fill="#FAF4DF" stroke="#03200C" stroke-width="2.5" />
+              <path d="M58 84l4 4 8-8" stroke="#E4572C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="234" y="42" width="54" height="28" rx="14" fill="#FAF4DF" stroke="#03200C" stroke-width="2.5" />
+              <text x="261" y="60" text-anchor="middle" fill="#03200C" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">&lt;/&gt;</text>
+              <circle cx="264" cy="146" r="12" fill="#E4572C" stroke="#03200C" stroke-width="2.5" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTINUOUS FOCUS MARQUEE
+         ===================================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Full-Stack Engineering <span class="marquee-dot"></span></span>
+        <span class="marquee-item">AI &amp; Automation <span class="marquee-dot"></span></span>
+        <span class="marquee-item">3D Web Experiences <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Laravel &amp; PHP <span class="marquee-dot"></span></span>
+        <span class="marquee-item">React &amp; TypeScript <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Python &amp; APIs <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Product Thinking <span class="marquee-dot"></span></span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-item">Full-Stack Engineering <span class="marquee-dot"></span></span>
+        <span class="marquee-item">AI &amp; Automation <span class="marquee-dot"></span></span>
+        <span class="marquee-item">3D Web Experiences <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Laravel &amp; PHP <span class="marquee-dot"></span></span>
+        <span class="marquee-item">React &amp; TypeScript <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Python &amp; APIs <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Product Thinking <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         01 / ABOUT SECTION
+         ===================================================================== -->
+    <section class="section-band" id="about">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">01 / About Me</div>
+          <h2 class="section-title">More than a name. A work in progress.</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-story-card reveal">
+            <div>
+              <p class="about-lead">
+                I&rsquo;m <strong>Pravin Chaudhary</strong>, someone who enjoys turning ambitious ideas into real, working software.
+              </p>
+              <p class="about-body" style="margin-top: 16px;">
+                My interests span modern web apps, intelligent automation, immersive 3D tools, and thoughtful product experiences. I like connecting the big picture with the practical details: the interface people see and the systems that make it work.
+              </p>
+            </div>
+
+            <div class="about-badges">
+              <span class="pill-tag"><i data-lucide="cpu" aria-hidden="true"></i> AI Workflows</span>
+              <span class="pill-tag"><i data-lucide="box" aria-hidden="true"></i> 3D Interfaces</span>
+              <span class="pill-tag"><i data-lucide="layers" aria-hidden="true"></i> End-to-End Architecture</span>
+              <span class="pill-tag"><i data-lucide="sparkles" aria-hidden="true"></i> Product Craft</span>
+            </div>
+          </article>
+
+          <div class="drives-stack">
+            <div class="drive-card reveal">
+              <div class="drive-num">01</div>
+              <div>
+                <h3>Building useful things</h3>
+                <p>Taking an idea from an early concept to a working, testable product with clear purpose.</p>
+              </div>
+            </div>
+
+            <div class="drive-card reveal">
+              <div class="drive-num">02</div>
+              <div>
+                <h3>Learning by experimenting</h3>
+                <p>Trying new tools, refining system architecture, and sharpening the interaction details.</p>
+              </div>
+            </div>
+
+            <div class="drive-card reveal">
+              <div class="drive-num">03</div>
+              <div>
+                <h3>Thinking end to end</h3>
+                <p>Connecting UI design, backend engineering, data models, user experience, and reliability.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         02 / FEATURED PROJECTS (Actual Public GitHub Repositories)
+         ===================================================================== -->
+    <section class="section-band" id="projects">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <div class="section-eyebrow">02 / Public GitHub Projects</div>
+            <h2 class="section-title">Real code. Open to explore.</h2>
+            <p class="section-subtitle">
+              Public repositories available directly on GitHub, built to explore scalable architecture, interactive UI, and developer craft.
+            </p>
+          </div>
+          <a href="https://github.com/pravin99c?tab=repositories" target="_blank" rel="noopener noreferrer" class="zuppo-btn btn-forest">
+            <span class="zuppo-btn-label">View All Repositories</span>
+            <span class="zuppo-btn-arrow" aria-hidden="true">
+              <i data-lucide="arrow-up-right"></i>
+            </span>
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Featured Full-Width Card -->
+          <article class="project-card project-featured reveal">
+            <div class="project-preview forest-texture">
+              <span class="project-badge-overlay">
+                <i data-lucide="folder-git-2" aria-hidden="true"></i>
+                Active Development
+              </span>
+              <!-- Original Kanban / Architecture SVG Preview -->
+              <svg viewBox="0 0 460 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="24" width="420" height="212" rx="16" fill="#0B110D" fill-opacity="0.65" stroke="#FAF4DF" stroke-opacity="0.24" stroke-width="1.5" />
+                <circle cx="44" cy="46" r="5" fill="#E4572C" />
+                <circle cx="60" cy="46" r="5" fill="#F6D63A" />
+                <circle cx="76" cy="46" r="5" fill="#B3F426" />
+                <!-- 3 Kanban Columns -->
+                <rect x="38" y="68" width="118" height="146" rx="10" fill="#FAF4DF" fill-opacity="0.08" stroke="#FAF4DF" stroke-opacity="0.16" />
+                <rect x="171" y="68" width="118" height="146" rx="10" fill="#FAF4DF" fill-opacity="0.08" stroke="#FAF4DF" stroke-opacity="0.16" />
+                <rect x="304" y="68" width="118" height="146" rx="10" fill="#FAF4DF" fill-opacity="0.08" stroke="#FAF4DF" stroke-opacity="0.16" />
+                <!-- Cards inside columns -->
+                <rect x="48" y="82" width="98" height="38" rx="7" fill="#F6D63A" />
+                <rect x="56" y="92" width="56" height="6" rx="3" fill="#03200C" />
+                <rect x="56" y="104" width="38" height="5" rx="2.5" fill="#03200C" fill-opacity="0.55" />
+                <rect x="48" y="128" width="98" height="38" rx="7" fill="#FAF4DF" />
+                <rect x="181" y="82" width="98" height="44" rx="7" fill="#E4572C" />
+                <rect x="189" y="94" width="66" height="6" rx="3" fill="#FAF4DF" />
+                <rect x="189" y="106" width="44" height="5" rx="2.5" fill="#FAF4DF" fill-opacity="0.7" />
+                <rect x="314" y="82" width="98" height="40" rx="7" fill="#B3F426" />
+                <rect x="322" y="94" width="60" height="6" rx="3" fill="#03200C" />
+                <rect x="322" y="106" width="34" height="5" rx="2.5" fill="#03200C" fill-opacity="0.55" />
+              </svg>
+            </div>
+
+            <div class="project-content">
+              <div>
+                <div class="project-meta-top">
+                  <div class="project-title-row">
+                    <span class="project-icon-dot"><i data-lucide="kanban" aria-hidden="true"></i></span>
+                    <h3>TaskForge &mdash; Scalable Task Manager</h3>
+                  </div>
+                  <span class="project-cat">&bull; Full-Stack App</span>
+                </div>
+                <p class="project-desc" style="margin-top: 14px;">
+                  A Laravel 11, React 18, and TypeScript task-management workspace featuring a Kanban board, role-based access control, secure team invitations, REST APIs, and automated tests.
+                </p>
+              </div>
+
+              <div class="project-stack">
+                <span class="stack-chip">Laravel 11</span>
+                <span class="stack-chip">React 18</span>
+                <span class="stack-chip">TypeScript</span>
+                <span class="stack-chip">REST API</span>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/pravin99c/scalable-task-manager" target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                  <span>View Repository</span>
+                  <span class="arrow-box" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal">
+            <div class="project-preview" style="background: #482825;">
+              <span class="project-badge-overlay">
+                <i data-lucide="globe" aria-hidden="true"></i>
+                This Website
+              </span>
+              <!-- Original Portfolio Layout SVG Preview -->
+              <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="18" width="320" height="184" rx="14" fill="#204C39" stroke="#FAF4DF" stroke-opacity="0.3" stroke-width="1.5" />
+                <rect x="36" y="34" width="140" height="16" rx="4" fill="#B3F426" />
+                <rect x="36" y="62" width="240" height="28" rx="6" fill="#FAF4DF" />
+                <rect x="36" y="102" width="130" height="76" rx="10" fill="#F6D63A" />
+                <rect x="178" y="102" width="146" height="76" rx="10" fill="#E4572C" />
+              </svg>
+            </div>
+
+            <div class="project-content">
+              <div>
+                <div class="project-meta-top">
+                  <div class="project-title-row">
+                    <span class="project-icon-dot"><i data-lucide="layout-template" aria-hidden="true"></i></span>
+                    <h3>Personal Portfolio Website</h3>
+                  </div>
+                  <span class="project-cat">&bull; Creative Web</span>
+                </div>
+                <p class="project-desc" style="margin-top: 14px;">
+                  The public source code for this responsive portfolio, crafted with editorial typography, interactive project showcases, scroll choreography, and dark/light themes.
+                </p>
+              </div>
+
+              <div class="project-stack">
+                <span class="stack-chip">HTML5</span>
+                <span class="stack-chip">CSS3</span>
+                <span class="stack-chip">JavaScript</span>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/pravin99c/pravin99c.github.io" target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                  <span>View Repository</span>
+                  <span class="arrow-box" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal">
+            <div class="project-preview" style="background: #F6D63A;">
+              <span class="project-badge-overlay">
+                <i data-lucide="file-code-2" aria-hidden="true"></i>
+                Profile README
+              </span>
+              <!-- Original Developer Profile SVG Preview -->
+              <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="18" width="320" height="184" rx="14" fill="#FAF4DF" stroke="#03200C" stroke-width="2" />
+                <circle cx="64" cy="64" r="24" fill="#204C39" />
+                <text x="64" y="71" text-anchor="middle" fill="#B3F426" font-family="Fira Sans Condensed, sans-serif" font-size="20" font-weight="800">PC</text>
+                <rect x="102" y="48" width="160" height="12" rx="4" fill="#03200C" />
+                <rect x="102" y="68" width="110" height="8" rx="4" fill="#03200C" fill-opacity="0.45" />
+                <rect x="40" y="110" width="280" height="14" rx="4" fill="#204C39" fill-opacity="0.16" />
+                <rect x="40" y="134" width="220" height="14" rx="4" fill="#204C39" fill-opacity="0.16" />
+                <rect x="40" y="158" width="140" height="24" rx="12" fill="#E4572C" />
+              </svg>
+            </div>
+
+            <div class="project-content">
+              <div>
+                <div class="project-meta-top">
+                  <div class="project-title-row">
+                    <span class="project-icon-dot"><i data-lucide="terminal" aria-hidden="true"></i></span>
+                    <h3>GitHub Profile README</h3>
+                  </div>
+                  <span class="project-cat">&bull; Developer Identity</span>
+                </div>
+                <p class="project-desc" style="margin-top: 14px;">
+                  My public developer profile README bringing together backend engineering focus areas, technology stack, and featured open-source work.
+                </p>
+              </div>
+
+              <div class="project-stack">
+                <span class="stack-chip">Markdown</span>
+                <span class="stack-chip">GitHub</span>
+                <span class="stack-chip">Documentation</span>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://github.com/pravin99c/pravin99c" target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                  <span>View Repository</span>
+                  <span class="arrow-box" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03 / SKILLS & TOOLBOX (Zuppo Color-Coded Accordion Cards)
+         ===================================================================== -->
+    <section class="section-band" id="skills">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">03 / Tools &amp; Technologies</div>
+          <h2 class="section-title">My creative toolbox.</h2>
+          <p class="section-subtitle">
+            Technologies used or explored across my software projects&mdash;organized by domain.
+          </p>
+        </div>
+
+        <div class="skills-accordion" id="skillsAccordion">
+          <!-- 01 Frontend & UI -->
+          <div class="skill-panel is-open reveal" data-tone="yellow">
+            <button type="button" class="skill-trigger" aria-expanded="true">
+              <span class="skill-index">+ 01</span>
+              <span class="skill-heading-wrap">
+                <i data-lucide="monitor-smartphone" aria-hidden="true"></i>
+                <h3>Frontend &amp; UI</h3>
+              </span>
+              <span class="skill-toggle-icon" aria-hidden="true">
+                <i data-lucide="plus"></i>
+              </span>
+            </button>
+            <div class="skill-body">
+              <div class="skill-body-inner">
+                <div class="skill-body-content">
+                  <p class="skill-summary">Designing responsive, accessible interfaces with crisp typography, structured component architecture, and smooth user interactions.</p>
+                  <div class="skill-chips">
+                    <span class="skill-chip"><i data-lucide="atom" aria-hidden="true"></i> React 18</span>
+                    <span class="skill-chip"><i data-lucide="file-code" aria-hidden="true"></i> TypeScript</span>
+                    <span class="skill-chip"><i data-lucide="braces" aria-hidden="true"></i> JavaScript</span>
+                    <span class="skill-chip"><i data-lucide="layout" aria-hidden="true"></i> HTML5 &amp; CSS3</span>
+                    <span class="skill-chip"><i data-lucide="pen-tool" aria-hidden="true"></i> UI/UX Planning</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 Backend Development -->
+          <div class="skill-panel reveal" data-tone="forest">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-index">+ 02</span>
+              <span class="skill-heading-wrap">
+                <i data-lucide="server" aria-hidden="true"></i>
+                <h3>Backend Development</h3>
+              </span>
+              <span class="skill-toggle-icon" aria-hidden="true">
+                <i data-lucide="plus"></i>
+              </span>
+            </button>
+            <div class="skill-body">
+              <div class="skill-body-inner">
+                <div class="skill-body-content">
+                  <p class="skill-summary">Building reliable server-side architecture, role-based access control, background processing, and clean business logic.</p>
+                  <div class="skill-chips">
+                    <span class="skill-chip"><i data-lucide="flame" aria-hidden="true"></i> Laravel / PHP</span>
+                    <span class="skill-chip"><i data-lucide="terminal" aria-hidden="true"></i> Python</span>
+                    <span class="skill-chip"><i data-lucide="shield-check" aria-hidden="true"></i> Role-Based Auth</span>
+                    <span class="skill-chip"><i data-lucide="workflow" aria-hidden="true"></i> Queue &amp; Job Workers</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 AI & Automation -->
+          <div class="skill-panel reveal" data-tone="espresso">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-index">+ 03</span>
+              <span class="skill-heading-wrap">
+                <i data-lucide="bot" aria-hidden="true"></i>
+                <h3>AI &amp; Automation</h3>
+              </span>
+              <span class="skill-toggle-icon" aria-hidden="true">
+                <i data-lucide="plus"></i>
+              </span>
+            </button>
+            <div class="skill-body">
+              <div class="skill-body-inner">
+                <div class="skill-body-content">
+                  <p class="skill-summary">Exploring agentic workflows, automated research pipelines, and backend-enforced safety guardrails for intelligent systems.</p>
+                  <div class="skill-chips">
+                    <span class="skill-chip"><i data-lucide="brain-circuit" aria-hidden="true"></i> AI Agent Architecture</span>
+                    <span class="skill-chip"><i data-lucide="zap" aria-hidden="true"></i> AI-Powered Automation</span>
+                    <span class="skill-chip"><i data-lucide="line-chart" aria-hidden="true"></i> Market Data Integration</span>
+                    <span class="skill-chip"><i data-lucide="check-circle-2" aria-hidden="true"></i> Simulation &amp; Safety</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 Databases & APIs -->
+          <div class="skill-panel reveal" data-tone="cream">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-index">+ 04</span>
+              <span class="skill-heading-wrap">
+                <i data-lucide="database" aria-hidden="true"></i>
+                <h3>Databases &amp; APIs</h3>
+              </span>
+              <span class="skill-toggle-icon" aria-hidden="true">
+                <i data-lucide="plus"></i>
+              </span>
+            </button>
+            <div class="skill-body">
+              <div class="skill-body-inner">
+                <div class="skill-body-content">
+                  <p class="skill-summary">Connecting structured and document databases with real-time transport layers and clean API contracts.</p>
+                  <div class="skill-chips">
+                    <span class="skill-chip"><i data-lucide="database" aria-hidden="true"></i> MySQL</span>
+                    <span class="skill-chip"><i data-lucide="leaf" aria-hidden="true"></i> MongoDB</span>
+                    <span class="skill-chip"><i data-lucide="layers" aria-hidden="true"></i> Redis</span>
+                    <span class="skill-chip"><i data-lucide="plug" aria-hidden="true"></i> REST APIs</span>
+                    <span class="skill-chip"><i data-lucide="radio" aria-hidden="true"></i> WebSockets</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 3D & Interactive Experiences -->
+          <div class="skill-panel reveal" data-tone="lime">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-index">+ 05</span>
+              <span class="skill-heading-wrap">
+                <i data-lucide="box" aria-hidden="true"></i>
+                <h3>3D &amp; Interactive Experiences</h3>
+              </span>
+              <span class="skill-toggle-icon" aria-hidden="true">
+                <i data-lucide="plus"></i>
+              </span>
+            </button>
+            <div class="skill-body">
+              <div class="skill-body-inner">
+                <div class="skill-body-content">
+                  <p class="skill-summary">Designing spatial web concepts, interactive editor behaviors, and motion-driven product experiences.</p>
+                  <div class="skill-chips">
+                    <span class="skill-chip"><i data-lucide="cuboid" aria-hidden="true"></i> 3D Editor Concepts</span>
+                    <span class="skill-chip"><i data-lucide="mouse-pointer-click" aria-hidden="true"></i> Interactive Prototypes</span>
+                    <span class="skill-chip"><i data-lucide="move" aria-hidden="true"></i> Web Motion &amp; Choreography</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 Development Tools -->
+          <div class="skill-panel reveal" data-tone="forest">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-index">+ 06</span>
+              <span class="skill-heading-wrap">
+                <i data-lucide="wrench" aria-hidden="true"></i>
+                <h3>Development Tools</h3>
+              </span>
+              <span class="skill-toggle-icon" aria-hidden="true">
+                <i data-lucide="plus"></i>
+              </span>
+            </button>
+            <div class="skill-body">
+              <div class="skill-body-inner">
+                <div class="skill-body-content">
+                  <p class="skill-summary">Everyday tooling for version control, design-to-code handoff, and automated verification.</p>
+                  <div class="skill-chips">
+                    <span class="skill-chip"><i data-lucide="git-branch" aria-hidden="true"></i> Git &amp; GitHub</span>
+                    <span class="skill-chip"><i data-lucide="pen-tool" aria-hidden="true"></i> Figma Specifications</span>
+                    <span class="skill-chip"><i data-lucide="flask-conical" aria-hidden="true"></i> Automated Testing</span>
+                    <span class="skill-chip"><i data-lucide="book-open" aria-hidden="true"></i> Technical Documentation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ZUPPO-STYLE GIANT ORANGE EDITORIAL MARQUEE
+         ===================================================================== -->
+    <div class="editorial-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="editorial-word">Think End To End</span>
+        <span class="editorial-sticker">Build &amp; Test</span>
+        <span class="editorial-word">Keep Improving</span>
+        <span class="editorial-sticker sticker-lime">Curious Mind</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="editorial-word">Think End To End</span>
+        <span class="editorial-sticker">Build &amp; Test</span>
+        <span class="editorial-word">Keep Improving</span>
+        <span class="editorial-sticker sticker-lime">Curious Mind</span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         04 / JOURNEY & APPROACH (Zuppo Folder-Tab Cards)
+         ===================================================================== -->
+    <section class="section-band" id="journey">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">04 / My Journey</div>
+          <h2 class="section-title">Learning. Making. Evolving.</h2>
+          <p class="section-subtitle">
+            A project-focused snapshot of what I&rsquo;m actively exploring, designing, and shipping.
+          </p>
+        </div>
+
+        <div class="journey-folder-stack">
+          <article class="folder-card-wrap folder-tone-forest reveal">
+            <div class="folder-tab">Ongoing</div>
+            <div class="folder-card">
+              <div>
+                <h3>Exploring Intelligent Market Systems</h3>
+                <p style="margin-top: 12px;">
+                  Developing an AI-assisted F&amp;O research and paper-trading workflow, emphasizing live data analysis, simulation, accountability, and backend-enforced trading safety.
+                </p>
+              </div>
+              <div class="folder-foot">
+                <i data-lucide="activity" aria-hidden="true"></i>
+                <span>AI Research &amp; Safety Guardrails</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="folder-card-wrap folder-tone-espresso reveal">
+            <div class="folder-tab">Product Exploration</div>
+            <div class="folder-card">
+              <div>
+                <h3>Designing HomeVerse 3D</h3>
+                <p style="margin-top: 12px;">
+                  Working through the requirements for an interactive home-design experience: editor behavior, frontend and backend architecture, data models, and spatial prototypes.
+                </p>
+              </div>
+              <div class="folder-foot">
+                <i data-lucide="box" aria-hidden="true"></i>
+                <span>3D Editor &amp; Product Architecture</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="folder-card-wrap folder-tone-yellow reveal">
+            <div class="folder-tab">Today &amp; Beyond</div>
+            <div class="folder-card">
+              <div>
+                <h3>Building an Online Home</h3>
+                <p style="margin-top: 12px;">
+                  Creating this personal website as a central space for open-source projects, technical interests, continuous experiments, and future work.
+                </p>
+              </div>
+              <div class="folder-foot">
+                <i data-lucide="compass" aria-hidden="true"></i>
+                <span>Creative Web &amp; Storytelling</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Personal Approach Strip -->
+        <div class="approach-strip reveal">
+          <div class="approach-head">
+            <h3>My Approach &mdash; Ideas are good. Execution matters.</h3>
+            <span class="pill-tag"><i data-lucide="target" aria-hidden="true"></i> Personal Philosophy</span>
+          </div>
+          <div class="approach-grid">
+            <div class="approach-item">
+              <span class="approach-step">01</span>
+              <h4>Start with a problem</h4>
+              <p>Understand the real need and user friction before reaching for a technology.</p>
+            </div>
+            <div class="approach-item">
+              <span class="approach-step">02</span>
+              <h4>Build and test</h4>
+              <p>Turn the plan into something usable early, then refine what doesn&rsquo;t work.</p>
+            </div>
+            <div class="approach-item">
+              <span class="approach-step">03</span>
+              <h4>Keep improving</h4>
+              <p>Make space for feedback, iteration, cleaner architecture, and better ideas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05 / INTERESTS (Beyond the Code)
+         ===================================================================== -->
+    <section class="section-band" id="interests">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow">05 / Beyond the Code</div>
+          <h2 class="section-title">Curiosity doesn&rsquo;t clock out.</h2>
+          <p class="section-subtitle">
+            Core themes that consistently shape what I research, prototype, and build.
+          </p>
+        </div>
+
+        <div class="interests-grid">
+          <article class="interest-card reveal">
+            <div>
+              <div class="interest-icon"><i data-lucide="cpu" aria-hidden="true"></i></div>
+              <h3>AI &amp; Automation</h3>
+              <p>
+                Investigating how intelligent agents, structured workflows, and reliable backend guardrails can automate complex research and operational tasks.
+              </p>
+            </div>
+            <div class="interest-focus">Focus: Agentic Workflows &bull; Safe Execution</div>
+          </article>
+
+          <article class="interest-card reveal">
+            <div>
+              <div class="interest-icon"><i data-lucide="sparkles" aria-hidden="true"></i></div>
+              <h3>Digital Experiences</h3>
+              <p>
+                Blending editorial typography, responsive motion, and 3D spatial concepts so software feels intentional, tactile, and memorable to use.
+              </p>
+            </div>
+            <div class="interest-focus">Focus: 3D Web &bull; Motion &amp; UI Craft</div>
+          </article>
+
+          <article class="interest-card reveal">
+            <div>
+              <div class="interest-icon"><i data-lucide="lightbulb" aria-hidden="true"></i></div>
+              <h3>Product Thinking</h3>
+              <p>
+                Bridging engineering decisions with real user outcomes&mdash;from data modeling and API clarity to onboarding and everyday usability.
+              </p>
+            </div>
+            <div class="interest-focus">Focus: Architecture &bull; End-to-End UX</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         06 / CONTACT CTA (Zuppo Curved Forest Silhouette)
+         ===================================================================== -->
+    <section class="contact-cta-band" id="contact">
+      <div class="contact-dome forest-texture">
+        <div class="container">
+          <div class="contact-eyes" aria-hidden="true">
+            <span class="contact-eye"><span class="contact-pupil"></span></span>
+            <span class="contact-eye"><span class="contact-pupil"></span></span>
+          </div>
+
+          <div class="section-eyebrow" style="justify-content: center;">06 / Let&rsquo;s Connect</div>
+          <h2 class="section-title">Let&rsquo;s build something worth sharing.</h2>
+          <p class="contact-copy">
+            Want to discuss software engineering, AI systems, 3D web experiences, or a project idea? Explore my code on GitHub or copy my website address below.
+          </p>
+
+          <div class="contact-actions">
+            <a href="https://github.com/pravin99c" target="_blank" rel="noopener noreferrer" class="zuppo-btn btn-lg">
+              <span class="zuppo-btn-label">Visit GitHub Profile</span>
+              <span class="zuppo-btn-arrow" aria-hidden="true">
+                <i data-lucide="arrow-up-right"></i>
+              </span>
+            </a>
+
+            <button type="button" class="copy-url-btn" id="copyUrlBtn">
+              <i data-lucide="copy" id="copyUrlIcon" aria-hidden="true"></i>
+              <span id="copyUrlText">Copy website address</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER (Forest Green + Oversized Wordmark)
+       ===================================================================== -->
+  <footer class="site-footer forest-texture">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand-quote">
+            &ldquo;Create thoughtfully. Learn continuously. Build things worth sharing.&rdquo;
+          </p>
+          <span class="pill-tag" style="background: rgba(250, 244, 223, 0.08); color: #FAF4DF; border-color: rgba(250, 244, 223, 0.2);">
+            <i data-lucide="code-2" aria-hidden="true"></i>
+            Pravin Chaudhary &bull; Software Engineer
+          </span>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Navigation</h3>
+          <ul class="footer-nav-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#interests">Interests</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Open Source &amp; Links</h3>
+          <ul class="footer-nav-list">
+            <li>
+              <a href="https://github.com/pravin99c" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Profile</span>
+                <i data-lucide="arrow-up-right" style="width:14px;height:14px;" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/pravin99c/scalable-task-manager" target="_blank" rel="noopener noreferrer">
+                <span>TaskForge Repo</span>
+                <i data-lucide="arrow-up-right" style="width:14px;height:14px;" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/pravin99c/pravin99c.github.io" target="_blank" rel="noopener noreferrer">
+                <span>Portfolio Source</span>
+                <i data-lucide="arrow-up-right" style="width:14px;height:14px;" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 Pravin Chaudhary. Built with curiosity.</span>
+        <a href="#top" class="back-top-link">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" style="width:14px;height:14px;" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-giant-wordmark" aria-hidden="true">
+      <div class="wordmark-stage" id="footerWordmarkStage">
+        <span class="wordmark-letter">P</span><span class="wordmark-letter">R</span><span class="wordmark-letter accent-char">A</span><span class="wordmark-letter">V</span><span class="wordmark-letter">I</span><span class="wordmark-letter">N</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <a href="#top" class="floating-top-btn" aria-label="Back to top">
+    <i data-lucide="arrow-up" style="width:18px;height:18px;" aria-hidden="true"></i>
+  </a>
+</body>
+</html>
